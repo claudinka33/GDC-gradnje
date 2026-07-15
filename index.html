@@ -101,11 +101,11 @@ header.scrolled .bar{border-bottom:1px solid var(--line)}
   background:var(--graphite);color:var(--signal);font-size:.62rem;font-weight:900;letter-spacing:.04em}
 .brand small{font-family:var(--ff-mono);font-weight:400;font-size:.6rem;letter-spacing:.18em;
   color:var(--steel);display:block;margin-top:2px}
-.logo-plate{display:inline-flex;align-items:center;background:#fff;padding:8px 13px;line-height:0;
-  border:1px solid rgba(34,33,31,.08);box-shadow:0 1px 0 rgba(34,33,31,.10);transition:transform .18s ease,box-shadow .18s ease}
-.logo-plate .logo{height:34px;width:auto;display:block}
-.brand:hover .logo-plate{transform:translateY(-1px);box-shadow:0 4px 14px rgba(34,33,31,.16)}
-footer .logo-plate{background:#fff}
+.logo-plate{display:inline-flex;align-items:center;background:var(--graphite);padding:8px 13px;line-height:0;isolation:isolate;
+  border:1px solid rgba(244,242,236,.10);box-shadow:0 1px 0 rgba(34,33,31,.18);transition:transform .18s ease,box-shadow .18s ease}
+.logo-plate .logo{height:34px;width:auto;display:block;filter:invert(1);mix-blend-mode:screen}
+.brand:hover .logo-plate{transform:translateY(-1px);box-shadow:0 6px 16px rgba(34,33,31,.28)}
+footer .logo-plate{background:var(--graphite)}
 footer .logo-plate .logo{height:30px}
 
 nav.main{display:flex;align-items:center;gap:2rem}
