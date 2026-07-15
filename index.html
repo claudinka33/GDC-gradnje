@@ -101,6 +101,12 @@ header.scrolled .bar{border-bottom:1px solid var(--line)}
   background:var(--graphite);color:var(--signal);font-size:.62rem;font-weight:900;letter-spacing:.04em}
 .brand small{font-family:var(--ff-mono);font-weight:400;font-size:.6rem;letter-spacing:.18em;
   color:var(--steel);display:block;margin-top:2px}
+.logo-plate{display:inline-flex;align-items:center;background:#fff;padding:8px 13px;line-height:0;
+  border:1px solid rgba(34,33,31,.08);box-shadow:0 1px 0 rgba(34,33,31,.10);transition:transform .18s ease,box-shadow .18s ease}
+.logo-plate .logo{height:34px;width:auto;display:block}
+.brand:hover .logo-plate{transform:translateY(-1px);box-shadow:0 4px 14px rgba(34,33,31,.16)}
+footer .logo-plate{background:#fff}
+footer .logo-plate .logo{height:30px}
 
 nav.main{display:flex;align-items:center;gap:2rem}
 nav.main a{font-size:.82rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
@@ -322,9 +328,8 @@ footer .f-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem
 <!-- ============ GLAVA ============ -->
 <header id="top">
   <div class="wrap bar">
-    <a class="brand" href="#top" aria-label="GDC Gradnje — domov">
-      <span class="mark">GDC</span>
-      <span>Gradnje<small>D.O.O. — ŽALEC</small></span>
+    <a class="brand" href="#top" aria-label="GDC Gradnje — na vrh strani">
+      <span class="logo-plate"><img class="logo" src="https://assets.cdn.filesafe.space/x59KaDfsCMuhMlks5lOI/media/6a57537d9c9b37b5fdb316a1.jpg" alt="GDC Gradnje"></span>
     </a>
     <nav class="main" id="nav">
       <a href="#storitve">Storitve</a>
@@ -345,7 +350,7 @@ footer .f-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem
   <div class="gridlines"></div>
   <div class="ties"></div>
   <div class="wrap hero-inner">
-    <span class="eyebrow">Gradbeno podjetje · od leta [LETO]</span>
+    <span class="eyebrow">Gradbeno podjetje · od leta 2022</span>
     <h1>
       <span class="line"><span>Natančnost</span></span>
       <span class="line"><span>v načrtih,</span></span>
@@ -379,9 +384,9 @@ footer .f-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem
   <div class="wrap about">
     <div class="reveal">
       <span class="eyebrow">Kdo smo</span>
-      <p class="lead">Srednje veliko podjetje. Brez balasta velikih.</p>
-      <p>GDC Gradnje zagotavlja kakovost in strokovnost, ki je manjši ne premorejo — brez balasta, ki ga na naročnika prenašajo veliki. Stremimo k napredku, sodobni opremi in vseživljenjskemu izobraževanju.</p>
-      <p>Kot eno redkih gradbenih podjetij z lastnim strokovnim kadrom pokrivamo vse faze projekta: od idejne zasnove in projektiranja do izvedbe in predaje ključa. Tako za vas dosežemo največji izkupiček v najkrajšem času — kakovost, funkcionalnost, hitrost in nadzor nad stroški.</p>
+      <p class="lead">Od načrta do ključa — z lastnim kadrom.</p>
+      <p>GDC Gradnje je gradbeno podjetje z lastnim strokovnim kadrom za vse faze projekta: od idejne zasnove in projektiranja do izvedbe in predaje ključa. Stremimo k napredku, sodobni opremi in nenehnemu izobraževanju.</p>
+      <p>Ker projektiranje in izvedbo vodimo sami, se odgovornost ne izgublja med podizvajalci — za vas to pomeni večji nadzor nad kakovostjo, roki in stroški.</p>
     </div>
     <div class="pillars reveal" data-delay="2">
       <div class="pil"><span class="k">A</span><span class="v">Projektiranje + izvedba<small>Vse pod eno streho, brez vmesnih izvajalcev</small></span></div>
@@ -595,9 +600,8 @@ footer .f-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem
 <footer>
   <div class="wrap">
     <div class="f-top">
-      <a class="brand" href="#top">
-        <span class="mark">GDC</span>
-        <span>Gradnje<small>D.O.O. — ŽALEC</small></span>
+      <a class="brand" href="#top" aria-label="GDC Gradnje — na vrh strani">
+        <span class="logo-plate"><img class="logo" src="https://assets.cdn.filesafe.space/x59KaDfsCMuhMlks5lOI/media/6a57537d9c9b37b5fdb316a1.jpg" alt="GDC Gradnje"></span>
       </a>
       <nav>
         <a href="#storitve">Storitve</a>
