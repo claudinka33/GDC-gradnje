@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- SEO: stran je zdaj VIDNA Googlu (popravljen noindex z originalne strani) -->
+<meta name="robots" content="index, follow">
+<title>GDC Gradnje d.o.o. — Gradbena dela, vidni beton, projektiranje | Žalec</title>
+<meta name="description" content="GDC Gradnje je srednje veliko gradbeno podjetje iz Žalca. Vse faze pod eno streho: projektiranje, lasersko skeniranje, gradbena dela, vidni beton, jeklene konstrukcije in nadzor.">
+<link rel="canonical" href="https://www.gdc-gradnje.si/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sl_SI">
+<meta property="og:site_name" content="GDC Gradnje d.o.o.">
+<meta property="og:title" content="GDC Gradnje d.o.o. — Natančnost v načrtih, odličnost v izvedbi">
+<meta property="og:description" content="Celovite gradbene rešitve od projektiranja do izvedbe. Specializirani za vidni beton.">
+<meta property="og:url" content="https://www.gdc-gradnje.si/">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --concrete:#c7c3ba;        /* surovi beton — glavna svetla površina */
+  --concrete-2:#d6d2c9;      /* svetlejši beton */
+  --paper:#e9e6df;           /* "načrt" papir */
+  --graphite:#22211f;        /* moker/temni beton — močni bloki, tekst */
+  --graphite-2:#2c2b28;
+  --steel:#6c6d6f;           /* jeklena siva — sekundarni tekst, črte */
+  --line:rgba(34,33,31,.14);
+  --line-d:rgba(233,230,223,.14);
+  --signal:#f2a900;          /* gradbiščna signalna rumena — edini poudarek */
+  --signal-deep:#d99400;
+  --white:#f4f2ec;
+
+  --ff-display:'Archivo',system-ui,sans-serif;
+  --ff-body:'Archivo',system-ui,sans-serif;
+  --ff-mono:'Space Mono',ui-monospace,monospace;
+
+  --module:64px;             /* osnovni modul mreže (opažna mreža) */
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--ff-body);
+  background:var(--concrete);
+  color:var(--graphite);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+
+/* zrnatost betona — subtilni overlay čez celo stran */
+body::before{
+  content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- tipografski sistem ---------- */
+.eyebrow{
+  font-family:var(--ff-mono);font-size:.72rem;font-weight:700;
+  letter-spacing:.28em;text-transform:uppercase;color:var(--steel);
+  display:inline-flex;align-items:center;gap:.7em;
+}
+.eyebrow::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--signal);flex:none}
+
+h1,h2,h3{font-family:var(--ff-display);font-weight:800;line-height:.98;letter-spacing:-.02em}
+.section-title{font-size:clamp(2.1rem,5.2vw,3.6rem);text-transform:uppercase}
+p{max-width:60ch}
+
+/* ---------- postavitev ---------- */
+.wrap{width:min(1240px,92vw);margin-inline:auto}
+.section{padding-block:clamp(72px,11vh,140px);position:relative}
+.section--dark{background:var(--graphite);color:var(--concrete-2)}
+.section--dark .eyebrow{color:var(--concrete)}
+.section--dark p{color:#b9b6ae}
+
+/* opažna mreža kot ozadje (signature) */
+.gridlines{position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:var(--module) var(--module);opacity:.5}
+.section--dark .gridlines{background-image:linear-gradient(var(--line-d) 1px,transparent 1px),linear-gradient(90deg,var(--line-d) 1px,transparent 1px)}
+
+/* ---------- glava ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:100;
+  transition:background .3s ease,box-shadow .3s ease,border-color .3s}
+header .bar{display:flex;align-items:center;justify-content:space-between;
+  height:74px;border-bottom:1px solid transparent}
+header.scrolled{background:rgba(199,195,186,.86);backdrop-filter:blur(10px)}
+header.scrolled .bar{border-bottom:1px solid var(--line)}
+
+.brand{display:flex;align-items:center;gap:.6rem;font-family:var(--ff-display);
+  font-weight:900;font-size:1.18rem;letter-spacing:.02em;text-transform:uppercase}
+.brand .mark{width:30px;height:30px;flex:none;display:grid;place-items:center;
+  background:var(--graphite);color:var(--signal);font-size:.62rem;font-weight:900;letter-spacing:.04em}
+.brand small{font-family:var(--ff-mono);font-weight:400;font-size:.6rem;letter-spacing:.18em;
+  color:var(--steel);display:block;margin-top:2px}
+
+nav.main{display:flex;align-items:center;gap:2rem}
+nav.main a{font-size:.82rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+  position:relative;padding-block:.4rem}
+nav.main a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--signal);transition:width .25s ease}
+nav.main a:hover::after,nav.main a:focus-visible::after{width:100%}
+
+.btn{display:inline-flex;align-items:center;gap:.6em;font-family:var(--ff-body);
+  font-weight:700;font-size:.84rem;letter-spacing:.04em;text-transform:uppercase;
+  padding:.85rem 1.4rem;border:2px solid var(--graphite);background:var(--graphite);color:var(--white);
+  cursor:pointer;transition:transform .15s ease,background .2s,color .2s}
+.btn .dot{width:8px;height:8px;border-radius:50%;background:var(--signal);transition:transform .2s}
+.btn:hover{background:var(--signal);border-color:var(--signal);color:var(--graphite);transform:translateY(-2px)}
+.btn:hover .dot{background:var(--graphite)}
+.btn--ghost{background:transparent;color:var(--graphite)}
+.btn--ghost:hover{background:var(--graphite);border-color:var(--graphite);color:var(--white)}
+.btn--ghost:hover .dot{background:var(--signal)}
+.section--dark .btn--ghost{color:var(--concrete);border-color:var(--concrete)}
+.section--dark .btn--ghost:hover{background:var(--signal);border-color:var(--signal);color:var(--graphite)}
+
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:8px}
+.burger span{width:26px;height:2px;background:var(--graphite);transition:.3s}
+.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ---------- hero ---------- */
+.hero{min-height:100svh;display:flex;align-items:flex-end;position:relative;
+  background:linear-gradient(180deg,var(--concrete-2),var(--concrete));overflow:hidden}
+.hero .gridlines{opacity:.7}
+/* opažne pike (vezi) v heroju */
+.hero .ties{position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(circle,rgba(34,33,31,.32) 2.4px,transparent 2.7px);
+  background-size:var(--module) var(--module);background-position:calc(var(--module)/2) calc(var(--module)/2);
+  opacity:0;transition:opacity 1.2s ease .5s}
+.hero.in .ties{opacity:.55}
+.hero-inner{padding-block:120px 9vh;width:100%;position:relative;z-index:2}
+.hero .eyebrow{opacity:0;transform:translateY(12px);transition:.7s ease}
+.hero.in .eyebrow{opacity:1;transform:none}
+.hero h1{font-size:clamp(2.9rem,9vw,7.4rem);font-weight:900;text-transform:uppercase;
+  margin:.45em 0 .55rem;max-width:15ch}
+.hero h1 .line{display:block;overflow:hidden}
+.hero h1 .line span{display:block;transform:translateY(110%);transition:transform .9s cubic-bezier(.16,.84,.34,1)}
+.hero.in h1 .line span{transform:none}
+.hero h1 .accent{color:var(--graphite);position:relative}
+.hero h1 em{font-style:normal;background:var(--signal);padding:0 .12em;color:var(--graphite)}
+.hero-sub{font-size:clamp(1rem,1.5vw,1.22rem);color:#4a4945;max-width:46ch;
+  opacity:0;transform:translateY(12px);transition:.7s ease .25s}
+.hero.in .hero-sub{opacity:1;transform:none}
+.hero-cta{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2.2rem;
+  opacity:0;transform:translateY(12px);transition:.7s ease .4s}
+.hero.in .hero-cta{opacity:1;transform:none}
+.scrollcue{position:absolute;right:max(4vw,12px);bottom:34px;z-index:3;
+  font-family:var(--ff-mono);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--steel);
+  writing-mode:vertical-rl;display:flex;align-items:center;gap:1rem}
+.scrollcue::after{content:"";width:1px;height:46px;background:var(--steel);animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%,100%{transform:scaleY(.4);opacity:.4;transform-origin:top}50%{transform:scaleY(1);opacity:1;transform-origin:top}}
+
+/* ---------- trakec prednosti ---------- */
+.strip{background:var(--graphite);color:var(--concrete);border-block:2px solid var(--signal)}
+.strip .row{display:grid;grid-template-columns:repeat(4,1fr)}
+.strip .cell{padding:1.6rem 1.4rem;border-left:1px solid var(--line-d);display:flex;gap:.9rem;align-items:flex-start}
+.strip .cell:first-child{border-left:0}
+.strip .cell b{font-family:var(--ff-display);font-weight:800;font-size:1rem;text-transform:uppercase;letter-spacing:-.01em;display:block;line-height:1.15}
+.strip .cell p{font-family:var(--ff-mono);font-size:.7rem;color:#9a978f;margin-top:.4rem;letter-spacing:.04em}
+.strip .idx{font-family:var(--ff-mono);color:var(--signal);font-size:.72rem;font-weight:700;flex:none}
+
+/* ---------- o nas ---------- */
+.about{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,5vw,5rem);align-items:center}
+.about .lead{font-size:clamp(1.5rem,2.6vw,2.1rem);font-family:var(--ff-display);font-weight:700;
+  line-height:1.18;letter-spacing:-.02em;max-width:18ch;margin-bottom:1.4rem}
+.about p+p{margin-top:1rem}
+.pillars{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
+.pillars .pil{display:grid;grid-template-columns:auto 1fr;gap:1.2rem;align-items:center;
+  padding:1.15rem 0;border-bottom:1px solid var(--line)}
+.pillars .pil .k{font-family:var(--ff-mono);font-size:.72rem;color:var(--signal-deep);font-weight:700}
+.pillars .pil .v{font-family:var(--ff-display);font-weight:700;font-size:1.05rem;letter-spacing:-.01em}
+.pillars .pil .v small{display:block;font-family:var(--ff-body);font-weight:400;font-size:.84rem;color:var(--steel);letter-spacing:0;margin-top:.15rem}
+
+/* ---------- storitve ---------- */
+.svc-head{display:flex;flex-wrap:wrap;gap:1.4rem 2rem;justify-content:space-between;align-items:flex-end;margin-bottom:2.6rem}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.svc{background:var(--concrete);padding:2rem 1.7rem 2.2rem;position:relative;min-height:230px;
+  display:flex;flex-direction:column;transition:background .25s ease,color .25s}
+.svc .tie{width:11px;height:11px;border-radius:50%;background:var(--graphite);margin-bottom:1.5rem;transition:.25s}
+.svc h3{font-size:1.32rem;text-transform:uppercase;letter-spacing:-.01em;margin-bottom:.6rem;line-height:1.05}
+.svc p{font-size:.92rem;color:var(--steel);max-width:34ch}
+.svc .go{margin-top:auto;font-family:var(--ff-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--graphite);opacity:0;transform:translateX(-6px);transition:.25s;padding-top:1.2rem}
+.svc:hover{background:var(--graphite);color:var(--concrete)}
+.svc:hover h3{color:var(--white)}
+.svc:hover p{color:#a9a69e}
+.svc:hover .tie{background:var(--signal);transform:scale(1.25)}
+.svc:hover .go{opacity:1;transform:none;color:var(--signal)}
+.svc--feat{background:var(--graphite);color:var(--concrete)}
+.svc--feat h3{color:var(--white)}
+.svc--feat p{color:#a9a69e}
+.svc--feat .tie{background:var(--signal)}
+.svc--feat .tag{position:absolute;top:1.3rem;right:1.3rem;font-family:var(--ff-mono);font-size:.6rem;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--graphite);background:var(--signal);padding:.3rem .55rem;font-weight:700}
+.svc--feat:hover{background:#1b1a18}
+
+/* ---------- postopek ---------- */
+.proc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line-d);border:1px solid var(--line-d);margin-top:2.6rem}
+.phase{background:var(--graphite);padding:1.9rem 1.5rem 2.2rem;position:relative}
+.phase .num{font-family:var(--ff-display);font-weight:900;font-size:2.4rem;color:#3a3935;line-height:1;
+  -webkit-text-stroke:0;transition:.3s}
+.phase:hover .num{color:var(--signal)}
+.phase h3{font-size:1.12rem;text-transform:uppercase;margin:1rem 0 .5rem;color:var(--white)}
+.phase p{font-size:.86rem;color:#9a978f;max-width:28ch}
+
+/* ---------- vidni beton feature ---------- */
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:0;align-items:stretch;border:1px solid var(--line)}
+.feat .txt{padding:clamp(2rem,4vw,3.4rem)}
+.feat .txt .section-title{font-size:clamp(1.9rem,3.6vw,2.8rem)}
+.feat .txt p{margin-top:1.1rem;color:var(--steel)}
+.feat .specs{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.8rem}
+.feat .specs span{font-family:var(--ff-mono);font-size:.72rem;border:1px solid var(--line);padding:.5rem .8rem;letter-spacing:.04em}
+/* mesto za PRAVO fotografijo vidnega betona */
+.feat .ph{background:var(--graphite);position:relative;min-height:340px;overflow:hidden}
+.feat .ph .ties{position:absolute;inset:0;
+  background-image:radial-gradient(circle,rgba(233,230,223,.16) 3px,transparent 3.3px);
+  background-size:54px 54px;background-position:27px 27px}
+.feat .ph .lbl{position:absolute;left:1.4rem;bottom:1.4rem;font-family:var(--ff-mono);font-size:.66rem;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--steel)}
+
+/* ---------- oprema / spec sheet ---------- */
+.equip{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line-d);border:1px solid var(--line-d);margin-top:2.6rem}
+.machine{background:var(--graphite);padding:2rem 1.8rem}
+.machine .name{font-family:var(--ff-display);font-weight:800;font-size:1.4rem;text-transform:uppercase;color:var(--white)}
+.machine .sub{font-family:var(--ff-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--signal);margin-top:.3rem}
+.machine .data{margin-top:1.5rem;border-top:1px solid var(--line-d)}
+.machine .data .d{display:flex;justify-content:space-between;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--line-d);
+  font-family:var(--ff-mono);font-size:.82rem}
+.machine .data .d .key{color:#8d8a82;letter-spacing:.04em}
+.machine .data .d .val{color:var(--concrete);font-weight:700}
+
+/* ---------- reference ---------- */
+.ref-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:2.6rem}
+.ref{aspect-ratio:4/3;background:var(--concrete-2);position:relative;overflow:hidden;display:grid;place-items:center}
+.ref .ties{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(34,33,31,.16) 2.6px,transparent 2.9px);
+  background-size:46px 46px;background-position:23px 23px}
+.ref .meta{position:relative;text-align:center;font-family:var(--ff-mono);font-size:.66rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--steel)}
+.ref .meta b{display:block;font-family:var(--ff-display);font-size:1rem;color:var(--graphite);letter-spacing:0;margin-bottom:.3rem;text-transform:uppercase}
+
+/* ---------- kontakt ---------- */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4.5rem)}
+.contact .ci{border-top:1px solid var(--line-d);padding:1.3rem 0;display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:baseline}
+.contact .ci .who{font-family:var(--ff-display);font-weight:700;font-size:1.1rem}
+.contact .ci .who small{display:block;font-family:var(--ff-mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--signal);margin-top:.25rem}
+.contact .ci .lines{text-align:right;font-family:var(--ff-mono);font-size:.82rem;color:#b9b6ae;line-height:1.7}
+.contact .ci .lines a:hover{color:var(--signal)}
+.meta-line{display:flex;flex-wrap:wrap;gap:1.4rem 2.2rem;margin-top:1.8rem;font-family:var(--ff-mono);font-size:.76rem;color:#9a978f;letter-spacing:.03em}
+.meta-line b{color:var(--concrete)}
+
+form{display:flex;flex-direction:column;gap:1rem}
+form label{font-family:var(--ff-mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:#9a978f;display:block;margin-bottom:.45rem}
+form input,form textarea{width:100%;background:transparent;border:1px solid var(--line-d);color:var(--white);
+  font-family:var(--ff-body);font-size:1rem;padding:.85rem 1rem;border-radius:0;transition:border-color .2s}
+form input:focus,form textarea:focus{outline:none;border-color:var(--signal)}
+form textarea{resize:vertical;min-height:120px}
+form .btn{justify-content:center;margin-top:.4rem}
+
+/* ---------- noga ---------- */
+footer{background:#171614;color:#8d8a82;padding-block:3rem 2.2rem;border-top:2px solid var(--signal)}
+footer .f-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2rem;align-items:flex-start}
+footer .brand{color:var(--concrete)}
+footer nav{display:flex;flex-wrap:wrap;gap:1.2rem 1.8rem}
+footer nav a{font-family:var(--ff-mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase}
+footer nav a:hover{color:var(--signal)}
+footer .f-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:2.5rem;
+  padding-top:1.4rem;border-top:1px solid rgba(233,230,223,.08);font-family:var(--ff-mono);font-size:.7rem;letter-spacing:.04em}
+
+/* ---------- reveal animacije ---------- */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.16,.84,.34,1)}
+.reveal.in{opacity:1;transform:none}
+[data-delay="1"]{transition-delay:.08s}[data-delay="2"]{transition-delay:.16s}
+[data-delay="3"]{transition-delay:.24s}[data-delay="4"]{transition-delay:.32s}
+[data-delay="5"]{transition-delay:.4s}[data-delay="6"]{transition-delay:.48s}
+
+/* ---------- responsive ---------- */
+@media(max-width:980px){
+  .strip .row{grid-template-columns:repeat(2,1fr)}
+  .strip .cell:nth-child(3){border-left:0}
+  .about{grid-template-columns:1fr}
+  .svc-grid,.proc-grid,.equip,.ref-grid{grid-template-columns:repeat(2,1fr)}
+  .feat{grid-template-columns:1fr}
+  .feat .ph{min-height:260px;order:-1}
+  .contact{grid-template-columns:1fr}
+}
+@media(max-width:680px){
+  nav.main{position:fixed;inset:74px 0 auto 0;flex-direction:column;align-items:flex-start;gap:0;
+    background:var(--graphite);padding:1rem 6vw 1.6rem;transform:translateY(-130%);transition:transform .35s ease;
+    border-bottom:2px solid var(--signal)}
+  nav.main.open{transform:none}
+  nav.main a{color:var(--concrete);width:100%;padding:1rem 0;border-bottom:1px solid var(--line-d)}
+  nav.main .btn{margin-top:1rem;width:100%;justify-content:center}
+  .burger{display:flex}
+  .strip .row{grid-template-columns:1fr}
+  .strip .cell{border-left:0;border-top:1px solid var(--line-d)}
+  .strip .cell:first-child{border-top:0}
+  .svc-grid,.proc-grid,.equip,.ref-grid{grid-template-columns:1fr}
+  .scrollcue{display:none}
+  .contact .ci{grid-template-columns:1fr}
+  .contact .ci .lines{text-align:left}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  .reveal,.hero .eyebrow,.hero-sub,.hero-cta,.hero h1 .line span{opacity:1!important;transform:none!important}
+  .hero .ties{opacity:.55!important}
+}
+:focus-visible{outline:3px solid var(--signal);outline-offset:3px}
+</style>
+</head>
+<body>
+
+<!-- ============ GLAVA ============ -->
+<header id="top">
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="GDC Gradnje — domov">
+      <span class="mark">GDC</span>
+      <span>Gradnje<small>D.O.O. — ŽALEC</small></span>
+    </a>
+    <nav class="main" id="nav">
+      <a href="#storitve">Storitve</a>
+      <a href="#pristop">Pristop</a>
+      <a href="#beton">Vidni beton</a>
+      <a href="#oprema">Oprema</a>
+      <a href="#reference">Reference</a>
+      <a class="btn" href="#kontakt"><span class="dot"></span>Povpraševanje</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Meni" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero">
+  <div class="gridlines"></div>
+  <div class="ties"></div>
+  <div class="wrap hero-inner">
+    <span class="eyebrow">Gradbeno podjetje · od leta [LETO]</span>
+    <h1>
+      <span class="line"><span>Natančnost</span></span>
+      <span class="line"><span>v načrtih,</span></span>
+      <span class="line"><span class="accent"><em>odličnost</em></span></span>
+      <span class="line"><span>v izvedbi.</span></span>
+    </h1>
+    <p class="hero-sub">Celovite gradbene rešitve od projektiranja do izvedbe — nizke in visoke gradnje, vidni beton in jeklene konstrukcije. Vse faze pod eno streho.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#kontakt"><span class="dot"></span>Pošljite povpraševanje</a>
+      <a class="btn btn--ghost" href="#storitve"><span class="dot"></span>Naše storitve</a>
+    </div>
+  </div>
+  <div class="scrollcue">Pomik navzdol</div>
+</section>
+
+<!-- ============ TRAKEC PREDNOSTI ============ -->
+<section class="strip">
+  <div class="wrap">
+    <div class="row">
+      <div class="cell"><span class="idx">01</span><div><b>Lasten projektivni biro</b><p>Statika & arhitektura</p></div></div>
+      <div class="cell"><span class="idx">02</span><div><b>Lastna gradbena operativa</b><p>Lastni resursi & oprema</p></div></div>
+      <div class="cell"><span class="idx">03</span><div><b>Lasersko skeniranje</b><p>3D model & oblak točk</p></div></div>
+      <div class="cell"><span class="idx">04</span><div><b>Specialisti za vidni beton</b><p>Dekorativne površine</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ O NAS ============ -->
+<section class="section" id="onas">
+  <div class="gridlines"></div>
+  <div class="wrap about">
+    <div class="reveal">
+      <span class="eyebrow">Kdo smo</span>
+      <p class="lead">Srednje veliko podjetje. Brez balasta velikih.</p>
+      <p>GDC Gradnje zagotavlja kakovost in strokovnost, ki je manjši ne premorejo — brez balasta, ki ga na naročnika prenašajo veliki. Stremimo k napredku, sodobni opremi in vseživljenjskemu izobraževanju.</p>
+      <p>Kot eno redkih gradbenih podjetij z lastnim strokovnim kadrom pokrivamo vse faze projekta: od idejne zasnove in projektiranja do izvedbe in predaje ključa. Tako za vas dosežemo največji izkupiček v najkrajšem času — kakovost, funkcionalnost, hitrost in nadzor nad stroški.</p>
+    </div>
+    <div class="pillars reveal" data-delay="2">
+      <div class="pil"><span class="k">A</span><span class="v">Projektiranje + izvedba<small>Vse pod eno streho, brez vmesnih izvajalcev</small></span></div>
+      <div class="pil"><span class="k">B</span><span class="v">Lastni resursi<small>Lastna operativa, mehanizacija in avtodvigala</small></span></div>
+      <div class="pil"><span class="k">C</span><span class="v">Digitalna natančnost<small>Lasersko in zračno snemanje, 3D modeliranje</small></span></div>
+      <div class="pil"><span class="k">D</span><span class="v">Po vsej Sloveniji<small>Stanovanjski, poslovni in industrijski objekti</small></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STORITVE ============ -->
+<section class="section section--dark" id="storitve">
+  <div class="gridlines"></div>
+  <div class="wrap">
+    <div class="svc-head reveal">
+      <div>
+        <span class="eyebrow">Gradbene & strokovne storitve</span>
+        <h2 class="section-title" style="margin-top:.6rem">Kaj gradimo</h2>
+      </div>
+      <p style="color:#9a978f">Sedem področij, en izvajalec. Vsako fazo vodimo z lastnim strokovnim kadrom.</p>
+    </div>
+
+    <div class="svc-grid">
+      <a class="svc reveal" href="#kontakt">
+        <span class="tie"></span><h3>Gradbena dela</h3>
+        <p>Od temeljev do strehe — stanovanjski, poslovni in industrijski objekti.</p>
+        <span class="go">Povpraševanje →</span>
+      </a>
+      <a class="svc svc--feat reveal" data-delay="1" href="#beton">
+        <span class="tag">Specialnost</span>
+        <span class="tie"></span><h3>Vidni beton</h3>
+        <p>Betonske površine kot dekorativni element prostora ali objekta.</p>
+        <span class="go">Več →</span>
+      </a>
+      <a class="svc reveal" data-delay="2" href="#kontakt">
+        <span class="tie"></span><h3>Gradbeno projektiranje</h3>
+        <p>Statika, arhitektura in funkcionalnost objekta v enem načrtu.</p>
+        <span class="go">Povpraševanje →</span>
+      </a>
+      <a class="svc reveal" href="#kontakt">
+        <span class="tie"></span><h3>Lasersko skeniranje</h3>
+        <p>Oblak točk in zračno snemanje za digitalni model vsake podrobnosti.</p>
+        <span class="go">Povpraševanje →</span>
+      </a>
+      <a class="svc reveal" data-delay="1" href="#kontakt">
+        <span class="tie"></span><h3>Gradbeni nadzor</h3>
+        <p>Strokovni nadzor in svetovanje skozi celoten potek gradnje.</p>
+        <span class="go">Povpraševanje →</span>
+      </a>
+      <a class="svc reveal" data-delay="2" href="#kontakt">
+        <span class="tie"></span><h3>Nadstreški & jeklene konstrukcije</h3>
+        <p>Načrtovanje in montaža jeklenih konstrukcij ter otroških igral.</p>
+        <span class="go">Povpraševanje →</span>
+      </a>
+      <a class="svc reveal" href="#oprema">
+        <span class="tie"></span><h3>Avtodvigalo</h3>
+        <p>Hitri, varni in natančni dvigi s sodobno floto avtodvigal.</p>
+        <span class="go">Oprema →</span>
+      </a>
+      <div class="svc reveal" data-delay="1" style="background:var(--signal);color:var(--graphite);justify-content:center">
+        <h3 style="color:var(--graphite)">Vodenje celotnega projekta</h3>
+        <p style="color:#5a4a12">Prevzamemo koordinacijo vseh faz — vi imate enega sogovornika.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRISTOP / POSTOPEK ============ -->
+<section class="section" id="pristop">
+  <div class="gridlines"></div>
+  <div class="wrap">
+    <div class="reveal" style="max-width:46ch">
+      <span class="eyebrow">Kako delamo</span>
+      <h2 class="section-title" style="margin-top:.6rem">Štiri faze, en tim</h2>
+      <p style="color:var(--steel);margin-top:1rem">Ker vse faze izvajamo sami, se odgovornost ne izgublja med podizvajalci. En postopek od načrta do ključa.</p>
+    </div>
+    <div class="proc-grid">
+      <div class="phase reveal"><span class="num">01</span><h3>Projektiranje</h3><p>V lastnem biroju pripravimo statiko, arhitekturo in tehnično dokumentacijo.</p></div>
+      <div class="phase reveal" data-delay="1"><span class="num">02</span><h3>Skeniranje & model</h3><p>Z laserskim in zračnim snemanjem ustvarimo oblak točk ter 3D model.</p></div>
+      <div class="phase reveal" data-delay="2"><span class="num">03</span><h3>Izvedba</h3><p>Lastna operativa z lastnimi resursi izvede vse vrste gradbenih del.</p></div>
+      <div class="phase reveal" data-delay="3"><span class="num">04</span><h3>Nadzor & predaja</h3><p>Strokovni nadzor in svetovanje vse do predaje dokončanega objekta.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VIDNI BETON ============ -->
+<section class="section section--dark" id="beton">
+  <div class="gridlines"></div>
+  <div class="wrap">
+    <div class="feat reveal">
+      <div class="txt">
+        <span class="eyebrow">Naša specialnost</span>
+        <h2 class="section-title" style="margin-top:.6rem">Vidni beton</h2>
+        <p>Izvedba betonskih površin, ki niso le konstrukcija, ampak dekorativni element prostora. Značilna mreža opažnih stikov in stožčastih vezi je vidni podpis natančne izvedbe — in vodilni motiv te strani.</p>
+        <p>Od arhitekturnih sten in fasad do notranjih površin: pravo razmerje med recepturo betona, opažem in negovanjem določa končni videz. To obvladujemo z lastno operativo.</p>
+        <div class="specs">
+          <span>Arhitekturne stene</span><span>Fasadni elementi</span><span>Notranje površine</span><span>Opaž po meri</span>
+        </div>
+      </div>
+      <!-- ZAMENJAJ: vstavi pravo fotografijo vidnega betona (npr. <img src="beton.jpg" alt="Vidni beton — referenca">) -->
+      <div class="ph">
+        <div class="ties"></div>
+        <span class="lbl">Mesto za fotografijo · vidni beton</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OPREMA ============ -->
+<section class="section" id="oprema">
+  <div class="gridlines"></div>
+  <div class="wrap">
+    <div class="reveal" style="max-width:50ch">
+      <span class="eyebrow">Novo pri nas — flota avtodvigal</span>
+      <h2 class="section-title" style="margin-top:.6rem">Sodobni dvigi</h2>
+      <p style="color:var(--steel);margin-top:1rem">Dve sodobni avtodvigali za hitro, varno in natančno izvedbo vseh vrst dvigov in montaž.</p>
+    </div>
+    <div class="equip">
+      <div class="machine reveal">
+        <div class="name">FASSI F545</div>
+        <div class="sub">Težji dvigi · velik doseg</div>
+        <div class="data">
+          <div class="d"><span class="key">Doseg</span><span class="val">do 32 m</span></div>
+          <div class="d"><span class="key">Nosilnost</span><span class="val">do 8 t</span></div>
+          <div class="d"><span class="key">Uporaba</span><span class="val">montaže, panel, konstrukcije</span></div>
+        </div>
+      </div>
+      <div class="machine reveal" data-delay="1">
+        <div class="name">PALFINGER PK2900</div>
+        <div class="sub">Lažji dvigi · ožji prostori</div>
+        <div class="data">
+          <div class="d"><span class="key">Profil</span><span class="val">kompakten</span></div>
+          <div class="d"><span class="key">Prednost</span><span class="val">natančni dvigi</span></div>
+          <div class="d"><span class="key">Uporaba</span><span class="val">utesnjene lokacije</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REFERENCE ============ -->
+<section class="section section--dark" id="reference">
+  <div class="gridlines"></div>
+  <div class="wrap">
+    <div class="svc-head reveal">
+      <div>
+        <span class="eyebrow">Reference</span>
+        <h2 class="section-title" style="margin-top:.6rem">Izvedeni projekti</h2>
+      </div>
+      <p style="color:#9a978f">Izbor gradbenih in projektivnih del. Galerijo zamenjajte z lastnimi fotografijami objektov.</p>
+    </div>
+    <!-- ZAMENJAJ vsak .ref z <img> prave reference -->
+    <div class="ref-grid">
+      <div class="ref reveal"><div class="ties"></div><div class="meta"><b>Projekt 01</b>Tip · lokacija · leto</div></div>
+      <div class="ref reveal" data-delay="1"><div class="ties"></div><div class="meta"><b>Projekt 02</b>Tip · lokacija · leto</div></div>
+      <div class="ref reveal" data-delay="2"><div class="ties"></div><div class="meta"><b>Projekt 03</b>Tip · lokacija · leto</div></div>
+      <div class="ref reveal"><div class="ties"></div><div class="meta"><b>Projekt 04</b>Tip · lokacija · leto</div></div>
+      <div class="ref reveal" data-delay="1"><div class="ties"></div><div class="meta"><b>Projekt 05</b>Tip · lokacija · leto</div></div>
+      <div class="ref reveal" data-delay="2"><div class="ties"></div><div class="meta"><b>Projekt 06</b>Tip · lokacija · leto</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KONTAKT ============ -->
+<section class="section section--dark" id="kontakt" style="background:#1b1a18">
+  <div class="gridlines"></div>
+  <div class="wrap">
+    <div class="svc-head reveal" style="margin-bottom:2rem">
+      <div>
+        <span class="eyebrow">Kontakt</span>
+        <h2 class="section-title" style="margin-top:.6rem">Začnimo vaš projekt</h2>
+      </div>
+      <p style="color:#9a978f">Pošljite povpraševanje ali nas pokličite. Odgovorimo hitro.</p>
+    </div>
+
+    <div class="contact">
+      <div class="reveal">
+        <div class="ci">
+          <span class="who">Jernej Cokan<small>Direktor</small></span>
+          <span class="lines"><a href="tel:+38670610610">+386 70 610 610</a><br><a href="mailto:jernej.cokan@gdc.si">jernej.cokan@gdc.si</a></span>
+        </div>
+        <div class="ci">
+          <span class="who">David Dobrotinšek<small>Prokurist</small></span>
+          <span class="lines"><a href="tel:+38651425854">+386 51 425 854</a><br><a href="mailto:david.dobrotinsek@gdc.si">david.dobrotinsek@gdc.si</a></span>
+        </div>
+        <div class="ci">
+          <span class="who">GDC Gradnje d.o.o.<small>Sedež</small></span>
+          <span class="lines">Aškerčeva 8<br>3310 Žalec<br><a href="mailto:info@gdc.si">info@gdc.si</a></span>
+        </div>
+        <div class="meta-line">
+          <span>Delovni čas:<br><b>Pon–Pet 7.00–15.00</b></span>
+          <span>Sobota & nedelja:<br><b>Zaprto</b></span>
+          <span>Območje:<br><b>Vsa Slovenija</b></span>
+        </div>
+      </div>
+
+      <div class="reveal" data-delay="1">
+        <!-- mailto oddaja deluje takoj; za pravo oddajo na strežnik povežite z obrazcem (npr. Formspree/lasten backend) -->
+        <form id="inq" action="mailto:info@gdc.si" method="post" enctype="text/plain">
+          <div><label for="ime">Ime in priimek</label><input id="ime" name="Ime" required></div>
+          <div><label for="kontakt">E-pošta ali telefon</label><input id="kontakt" name="Kontakt" required></div>
+          <div><label for="sporocilo">O projektu</label><textarea id="sporocilo" name="Sporocilo" placeholder="Vrsta del, lokacija, predviden rok …" required></textarea></div>
+          <button class="btn" type="submit"><span class="dot"></span>Pošljite povpraševanje</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NOGA ============ -->
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <a class="brand" href="#top">
+        <span class="mark">GDC</span>
+        <span>Gradnje<small>D.O.O. — ŽALEC</small></span>
+      </a>
+      <nav>
+        <a href="#storitve">Storitve</a>
+        <a href="#beton">Vidni beton</a>
+        <a href="#pristop">Pristop</a>
+        <a href="#oprema">Oprema</a>
+        <a href="#reference">Reference</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+    </div>
+    <div class="f-bot">
+      <span>© <span id="leto"></span> GDC Gradnje d.o.o. · Aškerčeva 8, 3310 Žalec</span>
+      <span>Natančnost v načrtih, odličnost v izvedbi.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// leto v nogi
+document.getElementById('leto').textContent = new Date().getFullYear();
+
+// hero load
+addEventListener('load', ()=>document.getElementById('hero').classList.add('in'));
+setTimeout(()=>document.getElementById('hero').classList.add('in'),120);
+
+// glava ob scrollu
+const header=document.querySelector('header');
+addEventListener('scroll',()=>header.classList.toggle('scrolled',scrollY>20),{passive:true});
+
+// mobilni meni
+const burger=document.getElementById('burger'), nav=document.getElementById('nav');
+burger.addEventListener('click',()=>{
+  const open=nav.classList.toggle('open');
+  burger.classList.toggle('open',open);
+  burger.setAttribute('aria-expanded',open);
+});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+  nav.classList.remove('open');burger.classList.remove('open');burger.setAttribute('aria-expanded',false);
+}));
+
+// scroll reveal
+const io=new IntersectionObserver((es)=>{
+  es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+},{threshold:.15,rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
