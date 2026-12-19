@@ -168,7 +168,7 @@ function init(){
  let n=0;for(let i=0;i<700&&n<55;i++){const x=(rnd()-.5)*170,z=(rnd()-.5)*150;
   if((x>-24&&x<24&&z>-22&&z<16)||(z>16&&z<31)||(x>-48&&x<-20&&z>-10&&z<10)||(Math.abs(x)<3&&z>10))continue;(rnd()<.3?pine:decid)(x,z,.85+rnd()*.55);n++}
  const hedge=MT(tLeaf,{color:lin(0xc8d8b0)});for(let x=-70;x<70;x+=2.5)if(Math.abs(x)>3&&Math.abs(x-15.8)>3&&(x<-28||x>-21))B(2.4,.95,1,hedge,x,0,16.9,SC,1);
- for(let x=-63;x<=63;x+=14){if(Math.abs(x)<4)continue;const g=new T.Group();g.position.set(x,0,17.9);SC.add(g);B(.14,6,.14,mat.steel,0,0,0,g,1);B(1.2,.1,.12,mat.steel,.55,5.9,0,g,1);B(.55,.14,.3,mat.lamp,1.05,5.78,0,g,1)}
+ for(let x=-63;x<=63;x+=14){if(Math.abs(x)<4)continue;const g=new T.Group();g.position.set(x,0,17.9);SC.add(g);B(.14,6,.14,mat.steel,0,0,0,g,1);B(.12,.1,1.4,mat.steel,0,5.9,.65,g,1);B(.34,.14,.6,mat.lamp,0,5.78,1.2,g,1)}
 
  /* ---- building ---- */
  const N=5,H=3.2,Y0=.5,BX=12,BZ=6;const lev=f=>Y0+f*H;
@@ -313,6 +313,20 @@ function init(){
    w.g.position.set(Math.abs(x)<2.4&&Math.abs(z)<2.8?x+5:x,wy,z);w.g.rotation.y=t*.2+i;w.g.visible=p>.085&&p<.55}
  }
 
+ /* ---- traffic & pedestrians (always moving) ---- */
+ const TR=[];const tcol=[0x9e2a2b,0xe6e6e4,0x203a5c,0x6f7377,0x151618,0xcfc8b5,0x2f5d8c,0xa7adb3,0x7a1f1f,0xd8d8d2];
+ const mkCar=(c,van)=>{const g=new T.Group();SC.add(g);const m=M(c,{roughness:.25,metalness:.6});
+  if(van){B(5.2,2.2,2,m,0,.35,0,g,1);B(.1,.8,1.8,mat.glass,2.6,1.6,0,g,1)}else{B(4.3,.75,1.8,m,0,.3,0,g,1);B(2.4,.62,1.62,m,-.25,1.05,0,g,1);B(2.45,.5,1.64,mat.glass,-.25,1.08,0,g,1)}
+  for(const[wx,wz]of[[1.35,.82],[1.35,-.82],[-1.35,.82],[-1.35,-.82]])mesh(wheelG,mat.tyre,wx*(van?1.2:1),.36,wz,g);
+  const hl=B(.08,.2,1.4,mat.lamp,van?2.62:2.17,.75,0,g,1);return g};
+ for(let i=0;i<10;i++){const dir=i%2?1:-1;TR.push({g:mkCar(tcol[i],i%5===4),dir,z:dir>0?25.9:22.1,sp:11+rnd()*6,off:rnd()*280})}
+ const shirt=[0x3b6ea5,0xb84a3a,0x2f2f2f,0xe0d6c2,0x5b7d3a,0x7a4f8f,0xd9a03b,0x444c55];
+ const mkPed=i=>{const g=new T.Group();SC.add(g);B(.38,.85,.24,M(0x2d3640),0,0,0,g,1);B(.46,.62,.3,M(shirt[i%8]),0,.85,0,g,1);mesh(sphG,skin,0,1.66,0,g);mesh(sphG,M(i%3?0x3a2a1c:0x1a1a1a),0,1.74,-.03,g).scale.set(1.05,.7,1.05);return g};
+ const PD=[];for(let i=0;i<9;i++){const dir=i%2?1:-1;PD.push({g:mkPed(i),dir,z:18.1+(i%3)*.45,sp:1.1+rnd()*.6,off:rnd()*170})}
+ function updTraffic(now){const t=now/1000;
+  for(const c of TR){const L=280;const x=((c.off+t*c.sp)%L)-140;c.g.position.set(c.dir*x,0,c.z);c.g.rotation.y=c.dir>0?0:PI}
+  for(const p of PD){const L=170;const x=((p.off+t*p.sp)%L)-85;p.g.position.set(p.dir*x,Math.abs(Math.sin(t*p.sp*5+p.off))*.05,p.z);p.g.rotation.y=p.dir>0?0:PI}}
+
  /* ---- bushes at handover ---- */
  [[-10,10.3],[-6,10.3],[6,10.3],[10,10.3],[-14,7],[14,7],[-14,-8.5],[-8,-8.5],[0,-8.5],[8,-8.5],[14,-8.5],[-15,0],[15,0]].forEach(([x,z],i)=>{const b=mesh(ico[1],hedge,x,.5,z);b.scale.set(1.1,.75,1.1);anim(b,.89+i*.003,.92+i*.003,{sy:.01,sx:.01,sz:.01})});
 
@@ -328,7 +342,7 @@ function init(){
   jib+=(want-jib)*(dt>0?Math.min(1,dt*3):1);head.rotation.y=jib;
   trol.position.x=Math.min(26,Math.hypot(dx,dz));
   const hy=act?tgt.o.position.y+.7:Math.max(top+3,HM-6);const Lc=Math.max(.5,HM+2.4-hy);cable.scale.y=Lc;hook.position.y=-Lc;
-  updMach(p);
+  updMach(p);updTraffic(now||performance.now());
   const d=e3(win(p,.86,.98));
   if(!dt||now-lastEnv>250||d===0||d===1){lastEnv=now;setSun(38-34*d,.57+.75*d)}
   sun.color.copy(sunDay).lerp(sunDusk,d);sun.intensity=2.4-1.5*d;hemi.intensity=.25-.12*d;R.toneMappingExposure=.9-.12*d;

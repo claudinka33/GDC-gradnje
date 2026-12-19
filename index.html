@@ -101,12 +101,10 @@ header.scrolled .bar{border-bottom:1px solid var(--line)}
   background:var(--graphite);color:var(--signal);font-size:.62rem;font-weight:900;letter-spacing:.04em}
 .brand small{font-family:var(--ff-mono);font-weight:400;font-size:.6rem;letter-spacing:.18em;
   color:var(--steel);display:block;margin-top:2px}
-.logo-plate{display:inline-flex;align-items:center;background:var(--graphite);padding:8px 13px;line-height:0;isolation:isolate;
-  border:1px solid rgba(244,242,236,.10);box-shadow:0 1px 0 rgba(34,33,31,.18);transition:transform .18s ease,box-shadow .18s ease}
-.logo-plate .logo{height:34px;width:auto;display:block;filter:invert(1);mix-blend-mode:screen}
-.brand:hover .logo-plate{transform:translateY(-1px);box-shadow:0 6px 16px rgba(34,33,31,.28)}
-footer .logo-plate{background:var(--graphite)}
-footer .logo-plate .logo{height:30px}
+.logo-plate{display:inline-flex;align-items:center;line-height:0;transition:transform .18s ease}
+.logo-plate .logo{height:46px;width:auto;display:block}
+.brand:hover .logo-plate{transform:translateY(-1px)}
+footer .logo-plate .logo{height:42px}
 
 nav.main{display:flex;align-items:center;gap:2rem}
 nav.main a{font-size:.82rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
@@ -267,21 +265,25 @@ nav.main a:hover::after,nav.main a:focus-visible::after{width:100%}
 
 /* ---------- kontakt ---------- */
 .contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4.5rem)}
-.contact .ci{border-top:1px solid var(--line-d);padding:1.3rem 0;display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:baseline}
-.contact .ci .who{font-family:var(--ff-display);font-weight:700;font-size:1.1rem}
+.contact .ci{border-top:1px solid #3a3834;padding:1.3rem 0;display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:baseline}
+.contact .ci .who{font-family:var(--ff-display);font-weight:700;font-size:1.2rem;color:#f4f2ec}
 .contact .ci .who small{display:block;font-family:var(--ff-mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--signal);margin-top:.25rem}
-.contact .ci .lines{text-align:right;font-family:var(--ff-mono);font-size:.82rem;color:#b9b6ae;line-height:1.7}
+.contact .ci .lines{text-align:right;font-family:var(--ff-mono);font-size:.92rem;color:#e6e3dc;line-height:1.75}
 .contact .ci .lines a:hover{color:var(--signal)}
-.meta-line{display:flex;flex-wrap:wrap;gap:1.4rem 2.2rem;margin-top:1.8rem;font-family:var(--ff-mono);font-size:.76rem;color:#9a978f;letter-spacing:.03em}
+.meta-line{display:flex;flex-wrap:wrap;gap:1.4rem 2.2rem;margin-top:1.8rem;font-family:var(--ff-mono);font-size:.84rem;color:#bdbab2;letter-spacing:.03em}
 .meta-line b{color:var(--concrete)}
 
 form{display:flex;flex-direction:column;gap:1rem}
-form label{font-family:var(--ff-mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:#9a978f;display:block;margin-bottom:.45rem}
-form input,form textarea{width:100%;background:transparent;border:1px solid var(--line-d);color:var(--white);
+form label{font-family:var(--ff-mono);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:#e6e3dc;display:block;margin-bottom:.5rem;font-weight:700}
+form{background:#262522;border:1px solid #3f3d38;border-top:4px solid var(--signal);padding:clamp(1.2rem,3vw,2rem)}
+form input,form textarea{width:100%;background:#f4f2ec;border:2px solid #f4f2ec;color:#1b1a18;
   font-family:var(--ff-body);font-size:1rem;padding:.85rem 1rem;border-radius:0;transition:border-color .2s}
-form input:focus,form textarea:focus{outline:none;border-color:var(--signal)}
+form input:focus,form textarea:focus{outline:none;border-color:var(--signal);box-shadow:0 0 0 4px rgba(242,169,0,.25)}
+form ::placeholder{color:#7d7a73}
 form textarea{resize:vertical;min-height:120px}
-form .btn{justify-content:center;margin-top:.4rem}
+form .btn{justify-content:center;margin-top:.4rem;background:var(--signal);border-color:var(--signal);color:var(--graphite);min-height:56px;font-size:.95rem}
+form .btn .dot{background:var(--graphite)}
+form .btn:hover{background:#fff;border-color:#fff}
 
 /* ---------- noga ---------- */
 footer{background:#171614;color:#8d8a82;padding-block:3rem 2.2rem;border-top:2px solid var(--signal)}
@@ -292,6 +294,36 @@ footer nav a{font-family:var(--ff-mono);font-size:.74rem;letter-spacing:.08em;te
 footer nav a:hover{color:var(--signal)}
 footer .f-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:2.5rem;
   padding-top:1.4rem;border-top:1px solid rgba(233,230,223,.08);font-family:var(--ff-mono);font-size:.7rem;letter-spacing:.04em}
+
+/* ---------- interakcije in animacije ---------- */
+#progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--signal);transform-origin:0 50%;transform:scaleX(0);z-index:200;pointer-events:none}
+.hero-inner{will-change:transform,opacity}
+.gridlines{will-change:background-position}
+.ticker{background:var(--signal);color:var(--graphite);overflow:hidden;white-space:nowrap;border-bottom:2px solid var(--graphite)}
+.ticker .tr{display:inline-flex;gap:2.4rem;padding:.9rem 0;font-family:var(--ff-display);font-weight:900;font-size:clamp(1.1rem,2.2vw,1.6rem);text-transform:uppercase;will-change:transform}
+.ticker .tr span{display:inline-flex;align-items:center;gap:2.4rem}.ticker .tr span::after{content:"";width:14px;height:14px;border:3px solid var(--graphite);border-radius:50%}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em;margin-bottom:-.06em}
+.split .w>span{display:inline-block;transform:translateY(105%);transition:transform .8s cubic-bezier(.16,.84,.34,1)}
+.split.in .w>span{transform:none}
+.tilt{transform-style:preserve-3d;transition:transform .5s cubic-bezier(.16,.84,.34,1),background .25s,color .25s}
+.tilt.hov{transition:transform .08s linear,background .25s,color .25s}
+.glow{position:relative;overflow:hidden}
+.glow::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(242,169,0,.22),transparent 60%)}
+.glow:hover::before{opacity:1}
+.mag{transition:transform .35s cubic-bezier(.16,.84,.34,1)}
+.proc-grid{position:relative}
+.proc-line{position:absolute;left:0;top:0;height:3px;width:100%;background:var(--signal);transform-origin:0 50%;transform:scaleX(0);z-index:2}
+.feat .ph .ties,.ref .ties{transition:transform .4s ease-out}
+.ref{cursor:default}.ref .meta{transition:transform .4s cubic-bezier(.16,.84,.34,1)}
+.ref:hover .meta{transform:scale(1.08)}
+.machine .val{font-variant-numeric:tabular-nums}
+#cur,#cur2{position:fixed;left:0;top:0;pointer-events:none;z-index:300;border-radius:50%;display:none}
+#cur{width:8px;height:8px;background:var(--signal);margin:-4px 0 0 -4px}
+#cur2{width:38px;height:38px;border:1.5px solid var(--signal);margin:-19px 0 0 -19px;transition:width .25s,height .25s,margin .25s,background .25s}
+#cur2.big{width:70px;height:70px;margin:-35px 0 0 -35px;background:rgba(242,169,0,.12)}
+@media (hover:hover) and (pointer:fine){#cur,#cur2{display:block}}
+@media(prefers-reduced-motion:reduce){#cur,#cur2,#progress{display:none!important}.split .w>span{transform:none!important}.ticker .tr{transform:none!important}}
 
 /* ---------- reveal animacije ---------- */
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.16,.84,.34,1)}
@@ -338,10 +370,11 @@ footer .f-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem
 <body>
 
 <!-- ============ GLAVA ============ -->
+<div id="progress"></div><div id="cur"></div><div id="cur2"></div>
 <header id="top">
   <div class="wrap bar">
     <a class="brand" href="#top" aria-label="GDC Gradnje — na vrh strani">
-      <span class="logo-plate"><img class="logo" src="https://assets.cdn.filesafe.space/x59KaDfsCMuhMlks5lOI/media/6a57537d9c9b37b5fdb316a1.jpg" alt="GDC Gradnje"></span>
+      <span class="logo-plate"><img class="logo" src="/img/logo-gdc.png" width="508" height="296" alt="GDC Gradnje d.o.o."></span>
     </a>
     <nav class="main" id="nav">
       <a href="#storitve">Storitve</a>
@@ -378,6 +411,9 @@ footer .f-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem
   </div>
   <div class="scrollcue">Pomik navzdol</div>
 </section>
+
+<!-- ============ TEKOČI TRAK ============ -->
+<div class="ticker" aria-hidden="true"><div class="tr" id="tick"></div></div>
 
 <!-- ============ TRAKEC PREDNOSTI ============ -->
 <section class="strip">
@@ -476,7 +512,7 @@ footer .f-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem
       <h2 class="section-title" style="margin-top:.6rem">Štiri faze, en tim</h2>
       <p style="color:var(--steel);margin-top:1rem">Ker vse faze izvajamo sami, se odgovornost ne izgublja med podizvajalci. En postopek od načrta do ključa.</p>
     </div>
-    <div class="proc-grid">
+    <div class="proc-grid"><span class="proc-line" id="procLine"></span>
       <div class="phase reveal"><span class="num">01</span><h3>Projektiranje</h3><p>V lastnem biroju pripravimo statiko, arhitekturo in tehnično dokumentacijo.</p></div>
       <div class="phase reveal" data-delay="1"><span class="num">02</span><h3>Skeniranje & model</h3><p>Z laserskim in zračnim snemanjem ustvarimo oblak točk ter 3D model.</p></div>
       <div class="phase reveal" data-delay="2"><span class="num">03</span><h3>Izvedba</h3><p>Lastna operativa z lastnimi resursi izvede vse vrste gradbenih del.</p></div>
@@ -572,7 +608,7 @@ footer .f-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem
         <span class="eyebrow">Kontakt</span>
         <h2 class="section-title" style="margin-top:.6rem">Začnimo vaš projekt</h2>
       </div>
-      <p style="color:#9a978f">Pošljite povpraševanje ali nas pokličite. Odgovorimo hitro.</p>
+      <p style="color:#d3d0c8;font-size:1.1rem">Pošljite povpraševanje ali nas pokličite. Odgovorimo hitro.</p>
     </div>
 
     <div class="contact">
@@ -614,7 +650,7 @@ footer .f-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem
   <div class="wrap">
     <div class="f-top">
       <a class="brand" href="#top" aria-label="GDC Gradnje — na vrh strani">
-        <span class="logo-plate"><img class="logo" src="https://assets.cdn.filesafe.space/x59KaDfsCMuhMlks5lOI/media/6a57537d9c9b37b5fdb316a1.jpg" alt="GDC Gradnje"></span>
+        <span class="logo-plate"><img class="logo" src="/img/logo-gdc-belo.png" width="508" height="296" alt="GDC Gradnje d.o.o."></span>
       </a>
       <nav>
         <a href="#storitve">Storitve</a>
@@ -655,11 +691,63 @@ nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
   nav.classList.remove('open');burger.classList.remove('open');burger.setAttribute('aria-expanded',false);
 }));
 
+// ---------- animacije ----------
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches, FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
+// razdeli naslove na besede
+document.querySelectorAll('.section-title,.about .lead').forEach(h=>{
+  h.classList.add('split','reveal');
+  const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach((t,i)=>{if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(t));return}const w=document.createElement('span');w.className='w';const s=document.createElement('span');s.textContent=t;s.style.transitionDelay=(i*0.035)+'s';w.appendChild(s);f.appendChild(w)});c.replaceWith(f)}else if(c.nodeType===1&&c.tagName!=='BR')walk(c)})};walk(h)});
+// tekoči trak
+const tick=document.getElementById('tick');
+const words=['Gradbena dela','Vidni beton','Projektiranje','Lasersko skeniranje','Gradbeni nadzor','Jeklene konstrukcije','Avtodvigalo'];
+tick.innerHTML=Array(4).fill(words.map(w=>'<span>'+w+'</span>').join('')).join('');
 // scroll reveal
 const io=new IntersectionObserver((es)=>{
   es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
 },{threshold:.15,rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+if(!RM){
+  // ---- scroll: napredek, parallax, trak, črta faz
+  const prog=document.getElementById('progress'),heroIn=document.querySelector('.hero-inner'),hero3d=document.querySelector('.hero3d');
+  const grids=[...document.querySelectorAll('.gridlines')],pl=document.getElementById('procLine'),pg=document.querySelector('.proc-grid');
+  let tx=0,lastY=scrollY,vel=0,ticking=false;
+  const onScroll=()=>{
+    const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+    prog.style.transform='scaleX('+(h>0?y/h:0)+')';
+    if(y<innerHeight*1.2){const k=y/innerHeight;heroIn.style.transform='translateY('+(y*.35)+'px)';heroIn.style.opacity=String(Math.max(0,1-k*1.3));if(hero3d)hero3d.style.transform='scale('+(1+k*.08)+')'}
+    grids.forEach(g=>{const r=g.parentElement.getBoundingClientRect();g.style.backgroundPosition='0 '+(r.top*-.15)+'px'});
+    if(pg){const r=pg.getBoundingClientRect();const t=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(r.height+innerHeight*.3)));pl.style.transform='scaleX('+t+')'}
+    vel+=(y-lastY)*.4;lastY=y;ticking=false};
+  addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
+  const loop=()=>{vel*=.9;tx-=1+Math.abs(vel)*.6;const w=tick.scrollWidth/4;if(-tx>w)tx+=w;tick.style.transform='translateX('+tx+'px)';requestAnimationFrame(loop)};requestAnimationFrame(loop);
+
+  // ---- števci (številke faz, podatki opreme)
+  const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const el=e.target,txt=el.textContent,m=txt.match(/\d+/);if(!m)return;const end=+m[0],pad=m[0].length,t0=performance.now();
+    const st=n=>{const k=Math.min(1,(n-t0)/1100),v=Math.round(end*(1-Math.pow(1-k,3)));el.textContent=txt.replace(m[0],String(v).padStart(pad,'0'));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}),{threshold:.6});
+  document.querySelectorAll('.phase .num,.machine .val').forEach(el=>cio.observe(el));
+
+  if(FINE){
+    // ---- nagib in sij kartic
+    document.querySelectorAll('.svc,.machine,.phase').forEach(c=>{c.classList.add('tilt','glow');
+      c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.classList.add('hov');
+        c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%');c.style.transform='perspective(900px) rotateX('+((.5-y)*7)+'deg) rotateY('+((x-.5)*9)+'deg) translateZ(0)'});
+      c.addEventListener('pointerleave',()=>{c.classList.remove('hov');c.style.transform=''})});
+    // ---- magnetni gumbi
+    document.querySelectorAll('.btn').forEach(b=>{b.classList.add('mag');
+      b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.25)+'px,'+((e.clientY-r.top-r.height/2)*.35)+'px)'});
+      b.addEventListener('pointerleave',()=>{b.style.transform=''})});
+    // ---- vezi (pike) sledijo miški
+    document.querySelectorAll('.feat .ph,.ref').forEach(p=>{const t=p.querySelector('.ties');if(!t)return;
+      p.addEventListener('pointermove',e=>{const r=p.getBoundingClientRect();t.style.transform='translate('+((e.clientX-r.left)/r.width-.5)*-18+'px,'+((e.clientY-r.top)/r.height-.5)*-18+'px)'});
+      p.addEventListener('pointerleave',()=>{t.style.transform=''})});
+    // ---- kazalec
+    const c1=document.getElementById('cur'),c2=document.getElementById('cur2');let mx=-100,my=-100,rx=-100,ry=-100;
+    addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;c1.style.transform='translate('+mx+'px,'+my+'px)'},{passive:true});
+    document.addEventListener('pointerover',e=>c2.classList.toggle('big',!!e.target.closest('a,button,.svc,.ref,input,textarea')));
+    const cl=()=>{rx+=(mx-rx)*.18;ry+=(my-ry)*.18;c2.style.transform='translate('+rx+'px,'+ry+'px)';requestAnimationFrame(cl)};requestAnimationFrame(cl);
+  }
+}
 </script>
 </body>
 </html>
