@@ -371,6 +371,7 @@ footer .f-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem
 .ref .ref-meta b{color:#fff}.ref .ref-meta span{color:#e2dfd7}
 .ref{min-height:300px}
 .ref-note{margin-top:.9rem;font-size:.8rem;color:#8d8a82}
+.rev--solo{margin-top:0!important;padding-top:0!important;border-top:0!important}
 .rev{display:block;margin-top:clamp(2.5rem,5vw,4rem);padding-top:clamp(2rem,4vw,3rem);border-top:1px solid var(--line-d)}
 .rev-title{font-size:clamp(1.4rem,2.4vw,2rem);text-transform:uppercase;color:var(--white);margin:.5rem 0 .6rem}
 .rev p{color:#bdbab2;max-width:44ch}
@@ -686,25 +687,7 @@ footer .f-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem
     </div>
     <p class="ref-note">Slike so ilustrativne – nadomestimo jih s fotografijami izvedenih objektov.</p>
 
-    <div class="rev" id="mnenja">
-      <div class="rev-head reveal">
-        <div><span class="eyebrow">Mnenja strank</span><h3 class="rev-title">Ste gradili z nami?</h3></div>
-        <p>Vaša izkušnja pomaga drugim pri izbiri izvajalca. Mnenja objavimo po preverjanju.</p>
-      </div>
-      <div class="rv-marq reveal" aria-label="Mnenja strank"><div class="rv-track"><figure class="rv"><div class="rv-top"><span class="rv-st">★★★★★</span><span class="rv-demo">Primer</span></div><blockquote>Gradnja je potekala po dogovorjenem terminskem planu, ves čas smo imeli enega sogovornika in jasne informacije.</blockquote><figcaption><b>Ime Priimek</b>Stanovanjska hiša</figcaption></figure><figure class="rv"><div class="rv-top"><span class="rv-st">★★★★★</span><span class="rv-demo">Primer</span></div><blockquote>Vidni beton je izveden natančno, tako kot je bil narisan v projektu. Gradbišče je bilo vsak dan urejeno.</blockquote><figcaption><b>Ime Priimek</b>Poslovni objekt</figcaption></figure><figure class="rv"><div class="rv-top"><span class="rv-st">★★★★☆</span><span class="rv-demo">Primer</span></div><blockquote>Hiter odziv avtodvigala in strokoven upravljavec. Montaža je bila končana v enem dnevu.</blockquote><figcaption><b>Ime Priimek</b>Najem avtodvigala</figcaption></figure><figure class="rv"><div class="rv-top"><span class="rv-st">★★★★★</span><span class="rv-demo">Primer</span></div><blockquote>Projekt in izvedba iz ene roke – brez usklajevanja med različnimi izvajalci. Priporočamo.</blockquote><figcaption><b>Ime Priimek</b>Industrijska hala</figcaption></figure><div class="rv-dup" aria-hidden="true"><figure class="rv"><div class="rv-top"><span class="rv-st">★★★★★</span><span class="rv-demo">Primer</span></div><blockquote>Gradnja je potekala po dogovorjenem terminskem planu, ves čas smo imeli enega sogovornika in jasne informacije.</blockquote><figcaption><b>Ime Priimek</b>Stanovanjska hiša</figcaption></figure><figure class="rv"><div class="rv-top"><span class="rv-st">★★★★★</span><span class="rv-demo">Primer</span></div><blockquote>Vidni beton je izveden natančno, tako kot je bil narisan v projektu. Gradbišče je bilo vsak dan urejeno.</blockquote><figcaption><b>Ime Priimek</b>Poslovni objekt</figcaption></figure><figure class="rv"><div class="rv-top"><span class="rv-st">★★★★☆</span><span class="rv-demo">Primer</span></div><blockquote>Hiter odziv avtodvigala in strokoven upravljavec. Montaža je bila končana v enem dnevu.</blockquote><figcaption><b>Ime Priimek</b>Najem avtodvigala</figcaption></figure><figure class="rv"><div class="rv-top"><span class="rv-st">★★★★★</span><span class="rv-demo">Primer</span></div><blockquote>Projekt in izvedba iz ene roke – brez usklajevanja med različnimi izvajalci. Priporočamo.</blockquote><figcaption><b>Ime Priimek</b>Industrijska hala</figcaption></figure></div></div></div>
-      <p class="rv-note">Vzorčna mnenja za predogled postavitve – nadomestijo jih prava mnenja strank.</p>
-      <form id="revf" class="reveal" data-delay="1" novalidate>
-        <div class="stars" role="radiogroup" aria-label="Ocena">
-          <button type="button" data-v="1" aria-label="1 zvezdica">★</button><button type="button" data-v="2" aria-label="2 zvezdici">★</button><button type="button" data-v="3" aria-label="3 zvezdice">★</button><button type="button" data-v="4" aria-label="4 zvezdice">★</button><button type="button" data-v="5" aria-label="5 zvezdic">★</button>
-        </div>
-        <div class="rev-row"><div><label for="r_ime">Ime in priimek</label><input id="r_ime" required></div>
-        <div><label for="r_proj">Podjetje ali projekt</label><input id="r_proj"></div></div>
-        <div><label for="r_txt">Vaše mnenje</label><textarea id="r_txt" required placeholder="Kako je potekalo sodelovanje?"></textarea></div>
-        <div class="rev-row rev-end"><label class="chk"><input type="checkbox" id="r_ok" required> Strinjam se z objavo mnenja in imena.</label>
-        <button class="btn" type="submit"><span class="dot"></span>Oddajte mnenje</button></div>
-        <p class="rev-msg" id="r_msg" aria-live="polite"></p>
-      </form>
-    </div>
+
   </div>
 </section>
 
@@ -751,6 +734,32 @@ footer .f-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem
           <button class="btn" type="submit"><span class="dot"></span>Pošljite povpraševanje</button>
         </form>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MNENJA ============ -->
+<section class="section section--dark" id="mnenja-sekcija" style="background:#222120;padding-top:clamp(56px,8vh,96px)">
+  <div class="gridlines"></div>
+  <div class="wrap">
+    <div class="rev rev--solo" id="mnenja">
+      <div class="rev-head reveal">
+        <div><span class="eyebrow">Mnenja strank</span><h3 class="rev-title">Ste gradili z nami?</h3></div>
+        <p>Vaša izkušnja pomaga drugim pri izbiri izvajalca. Mnenja objavimo po preverjanju.</p>
+      </div>
+      <div class="rv-marq reveal" aria-label="Mnenja strank"><div class="rv-track"><figure class="rv"><div class="rv-top"><span class="rv-st">★★★★★</span><span class="rv-demo">Primer</span></div><blockquote>Gradnja je potekala po dogovorjenem terminskem planu, ves čas smo imeli enega sogovornika in jasne informacije.</blockquote><figcaption><b>Ime Priimek</b>Stanovanjska hiša</figcaption></figure><figure class="rv"><div class="rv-top"><span class="rv-st">★★★★★</span><span class="rv-demo">Primer</span></div><blockquote>Vidni beton je izveden natančno, tako kot je bil narisan v projektu. Gradbišče je bilo vsak dan urejeno.</blockquote><figcaption><b>Ime Priimek</b>Poslovni objekt</figcaption></figure><figure class="rv"><div class="rv-top"><span class="rv-st">★★★★☆</span><span class="rv-demo">Primer</span></div><blockquote>Hiter odziv avtodvigala in strokoven upravljavec. Montaža je bila končana v enem dnevu.</blockquote><figcaption><b>Ime Priimek</b>Najem avtodvigala</figcaption></figure><figure class="rv"><div class="rv-top"><span class="rv-st">★★★★★</span><span class="rv-demo">Primer</span></div><blockquote>Projekt in izvedba iz ene roke – brez usklajevanja med različnimi izvajalci. Priporočamo.</blockquote><figcaption><b>Ime Priimek</b>Industrijska hala</figcaption></figure><div class="rv-dup" aria-hidden="true"><figure class="rv"><div class="rv-top"><span class="rv-st">★★★★★</span><span class="rv-demo">Primer</span></div><blockquote>Gradnja je potekala po dogovorjenem terminskem planu, ves čas smo imeli enega sogovornika in jasne informacije.</blockquote><figcaption><b>Ime Priimek</b>Stanovanjska hiša</figcaption></figure><figure class="rv"><div class="rv-top"><span class="rv-st">★★★★★</span><span class="rv-demo">Primer</span></div><blockquote>Vidni beton je izveden natančno, tako kot je bil narisan v projektu. Gradbišče je bilo vsak dan urejeno.</blockquote><figcaption><b>Ime Priimek</b>Poslovni objekt</figcaption></figure><figure class="rv"><div class="rv-top"><span class="rv-st">★★★★☆</span><span class="rv-demo">Primer</span></div><blockquote>Hiter odziv avtodvigala in strokoven upravljavec. Montaža je bila končana v enem dnevu.</blockquote><figcaption><b>Ime Priimek</b>Najem avtodvigala</figcaption></figure><figure class="rv"><div class="rv-top"><span class="rv-st">★★★★★</span><span class="rv-demo">Primer</span></div><blockquote>Projekt in izvedba iz ene roke – brez usklajevanja med različnimi izvajalci. Priporočamo.</blockquote><figcaption><b>Ime Priimek</b>Industrijska hala</figcaption></figure></div></div></div>
+      <p class="rv-note">Vzorčna mnenja za predogled postavitve – nadomestijo jih prava mnenja strank.</p>
+      <form id="revf" class="reveal" data-delay="1" novalidate>
+        <div class="stars" role="radiogroup" aria-label="Ocena">
+          <button type="button" data-v="1" aria-label="1 zvezdica">★</button><button type="button" data-v="2" aria-label="2 zvezdici">★</button><button type="button" data-v="3" aria-label="3 zvezdice">★</button><button type="button" data-v="4" aria-label="4 zvezdice">★</button><button type="button" data-v="5" aria-label="5 zvezdic">★</button>
+        </div>
+        <div class="rev-row"><div><label for="r_ime">Ime in priimek</label><input id="r_ime" required></div>
+        <div><label for="r_proj">Podjetje ali projekt</label><input id="r_proj"></div></div>
+        <div><label for="r_txt">Vaše mnenje</label><textarea id="r_txt" required placeholder="Kako je potekalo sodelovanje?"></textarea></div>
+        <div class="rev-row rev-end"><label class="chk"><input type="checkbox" id="r_ok" required> Strinjam se z objavo mnenja in imena.</label>
+        <button class="btn" type="submit"><span class="dot"></span>Oddajte mnenje</button></div>
+        <p class="rev-msg" id="r_msg" aria-live="polite"></p>
+      </form>
     </div>
   </div>
 </section>
