@@ -376,6 +376,14 @@ footer .f-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem
 .rev p{color:#bdbab2;max-width:44ch}
 .rev-empty{margin-top:1rem;color:#bdbab2;font-size:.9rem}
 .rev-empty span{color:var(--signal);letter-spacing:.15em}
+.rv-list{display:grid;gap:.8rem;margin-top:1.2rem}
+.rv{margin:0;background:#2b2a27;border:1px solid #3f3d38;border-left:3px solid var(--signal);padding:1rem 1.1rem}
+.rv-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:.4rem}
+.rv-st{color:var(--signal);letter-spacing:.12em;font-size:.95rem}
+.rv-demo{font-family:var(--ff-mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:#8d8a82;border:1px solid #4a4843;padding:.15rem .45rem}
+.rv blockquote{margin:0;color:#e6e3dc;font-size:.92rem;line-height:1.5}
+.rv figcaption{margin-top:.6rem;font-size:.8rem;color:#9a978f}.rv figcaption b{color:#f4f2ec;margin-right:.5rem;font-weight:700}
+.rv-note{font-size:.75rem!important;color:#7d7a73!important;margin-top:.6rem}
 .rev-row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
 .rev-end{align-items:center;grid-template-columns:1fr auto}
 .rev p{font-size:.95rem}
@@ -671,7 +679,7 @@ footer .f-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem
         <span class="eyebrow">Mnenja strank</span>
         <h3 class="rev-title">Ste gradili z nami?</h3>
         <p>Vaša izkušnja pomaga drugim pri izbiri izvajalca. Mnenja objavimo na strani po preverjanju.</p>
-        <div class="rev-empty"><span>★★★★★</span> Bodite prvi, ki oddate mnenje.</div>
+        <div class="rv-list"><figure class="rv"><div class="rv-top"><span class="rv-st">★★★★★</span><span class="rv-demo">Primer</span></div><blockquote>Gradnja je potekala po dogovorjenem terminskem planu, ves čas smo imeli enega sogovornika in jasne informacije.</blockquote><figcaption><b>Ime Priimek</b>Stanovanjska hiša</figcaption></figure><figure class="rv"><div class="rv-top"><span class="rv-st">★★★★★</span><span class="rv-demo">Primer</span></div><blockquote>Vidni beton je izveden natančno, tako kot je bil narisan v projektu. Gradbišče je bilo vsak dan urejeno.</blockquote><figcaption><b>Ime Priimek</b>Poslovni objekt</figcaption></figure><figure class="rv"><div class="rv-top"><span class="rv-st">★★★★☆</span><span class="rv-demo">Primer</span></div><blockquote>Hiter odziv avtodvigala in strokoven upravljavec. Montaža je bila končana v enem dnevu.</blockquote><figcaption><b>Ime Priimek</b>Najem avtodvigala</figcaption></figure></div><p class="rv-note">Vzorčna mnenja za predogled postavitve – nadomestijo jih prava mnenja strank.</p>
       </div>
       <form id="revf" class="reveal" data-delay="1" novalidate>
         <div class="stars" role="radiogroup" aria-label="Ocena">
