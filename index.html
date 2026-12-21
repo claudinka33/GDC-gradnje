@@ -75,7 +75,7 @@ h1,h2,h3{font-family:var(--ff-display);font-weight:800;line-height:.98;letter-sp
 p{max-width:60ch}
 
 /* ---------- postavitev ---------- */
-.wrap{width:min(1240px,92vw);margin-inline:auto}
+.wrap{width:min(1240px,calc(100% - 2*clamp(24px,5vw,72px)));margin-inline:auto}
 .section{padding-block:clamp(72px,11vh,140px);position:relative}
 .section--dark{background:var(--graphite);color:var(--concrete-2)}
 .section--dark .eyebrow{color:var(--concrete)}
@@ -141,7 +141,7 @@ nav.main a:hover::after,nav.main a:focus-visible::after{width:100%}
   background-size:var(--module) var(--module);background-position:calc(var(--module)/2) calc(var(--module)/2);
   opacity:0;transition:opacity 1.2s ease .5s}
 .hero.in .ties{opacity:.55}
-.hero-inner{padding-block:120px 9vh;width:100%;position:relative;z-index:2}
+.hero-inner{padding-block:120px 9vh;position:relative;z-index:2}
 .hero .eyebrow{opacity:0;transform:translateY(12px);transition:.7s ease}
 .hero.in .eyebrow{opacity:1;transform:none}
 .hero h1{font-size:clamp(2.9rem,9vw,7.4rem);font-weight:900;text-transform:uppercase;
