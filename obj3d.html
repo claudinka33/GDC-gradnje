@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GDC Gradnje – 3D</title>
 <style>
-html,body{margin:0;height:100%;overflow:hidden;background:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:transparent}body{min-height:100%}
 canvas{display:block;width:100%!important;height:100%!important}
 </style>
 </head>
@@ -13,7 +13,7 @@ canvas{display:block;width:100%!important;height:100%!important}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const MODE=location.hash.slice(1)||'truck';
+const HASH=location.hash.slice(1)||'truck',MODE=HASH.replace(/\d+$/,''),NUM=+((HASH.match(/\d+$/)||[11])[0]);
 const T=window.THREE;if(!T)throw 0;
 const PI=Math.PI,RM=matchMedia('(prefers-reduced-motion: reduce)').matches,TOUCH=!matchMedia('(hover:hover)').matches;
 let R;try{R=new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){throw 0}
@@ -29,7 +29,7 @@ const lin=h=>new T.Color(h).convertSRGBToLinear();
  const pm=new T.PMREMGenerator(R);SC.environment=pm.fromScene(es,.04).texture}
 SC.add(new T.HemisphereLight(0xffffff,DARK?0x1a1a1a:0x8a8478,DARK?.35:.55));
 const sun=new T.DirectionalLight(0xfff4e6,DARK?1.4:2.1);sun.position.set(10,18,12);sun.castShadow=true;
-Object.assign(sun.shadow.camera,{left:-16,right:16,top:16,bottom:-16,near:1,far:70});sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0005;sun.shadow.normalBias=.02;SC.add(sun);
+Object.assign(sun.shadow.camera,{left:-16,right:16,top:16,bottom:-16,near:1,far:70});sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0012;sun.shadow.normalBias=.02;SC.add(sun);
 const ground=new T.Mesh(new T.PlaneGeometry(120,120),new T.ShadowMaterial({opacity:DARK?.5:.2}));ground.rotation.x=-PI/2;ground.receiveShadow=true;SC.add(ground);
 
 const M=(c,o={})=>new T.MeshStandardMaterial(Object.assign({color:lin(c),roughness:.6,metalness:.1},o));
@@ -59,7 +59,8 @@ const wheel=(p,x,z)=>{const w=new T.Mesh(wG,mat.tyre);w.position.set(x,.52,z);w.
 
 let mx=0,my=0,tmx=0,tmy=0;addEventListener('pointermove',e=>{tmx=e.clientX/innerWidth-.5;tmy=e.clientY/innerHeight-.5},{passive:true});
 let hover=false;document.documentElement.addEventListener('pointerenter',()=>hover=true);document.documentElement.addEventListener('pointerleave',()=>{hover=false;tmx=tmy=0});
-let vis=true,seen=false,seenAt=0;try{new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&!seen){seen=true;seenAt=performance.now()}},{threshold:.15}).observe(document.documentElement)}catch(e){seen=true}
+let vis=true,seen=false,seenAt=0;try{new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&!seen){seen=true;seenAt=performance.now()}},{threshold:0}).observe(document.body)}catch(e){seen=true}
+const T0=performance.now();
 
 const root=new T.Group();SC.add(root);
 let update=()=>{},target=new T.Vector3(),camDir=new T.Vector3(1,.45,1).normalize(),camDist=20,fov=30;
@@ -90,7 +91,7 @@ if(MODE==='truck'){
  const load=new T.Group();hook.add(load);B(1.3,.14,1.3,mat.plank,0,-1.3,0,load,1);for(let i=0;i<4;i++)B(.55,.4,.55,mat.conc,(i%2-.5)*.6,-1.16,(Math.floor(i/2)-.5)*.6,load,1);
  for(const [a,b] of[[[-.6,-1.15,-.6],[0,-.45,0]],[[.6,-1.15,-.6],[0,-.45,0]],[[-.6,-1.15,.6],[0,-.45,0]],[[.6,-1.15,.6],[0,-.45,0]]]){const l=new T.Line(new T.BufferGeometry().setFromPoints([new T.Vector3(...a),new T.Vector3(...b)]),new T.LineBasicMaterial({color:0x333333}));load.add(l)}
  const vT=new T.Vector3();
- target.set(.6,3.4,0);camDir.set(1,.34,.95).normalize();camDist=23;
+ target.set(.4,3.2,0);camDir.set(1,.34,.95).normalize();camDist=22;
  const CY=13;
  update=(t,dt)=>{
   const c=RM?5:t%CY;
@@ -114,11 +115,11 @@ if(MODE==='container'){
  const wallM=new T.MeshStandardMaterial({map:rib,roughness:.45,metalness:.25});
  const Lx=6.06,Hc=2.59,Dz=2.44,y0=.2;
  for(const s of[-1,1])B(Lx,Hc,.06,wallM,0,y0,s*(Dz/2-.03),g,1);
- B(.06,Hc,Dz,wallM,-Lx/2+.03,y0,0,g,1);B(Lx,.08,Dz,mat.white,0,y0+Hc-.08,0,g,1);B(Lx,.1,Dz,mat.inside,0,y0,0,g,1);
- B(Lx+.04,.3,Dz+.04,mat.yel,0,y0+Hc-.42,0,g,1);
- for(const x of[-Lx/2+.09,Lx/2-.09])for(const z of[-Dz/2+.09,Dz/2-.09])for(const y of[y0,y0+Hc-.18])B(.2,.18,.2,mat.dark,x,y,z,g,1);
- for(const s of[-1,1])B(Lx,.16,.12,mat.dark,0,y0,s*(Dz/2-.06),g,1);
- const inner=new T.Mesh(box(Lx-.14,Hc-.2,Dz-.14,1),new T.MeshStandardMaterial({color:lin(0x5a5650),roughness:.9,side:T.BackSide}));inner.position.set(0,y0+.1,0);g.add(inner);
+ B(.06,Hc,Dz,wallM,-Lx/2+.03,y0,0,g,1);B(Lx+.03,.08,Dz+.03,mat.white,0,y0+Hc-.07,0,g,1);B(Lx-.1,.1,Dz-.1,mat.inside,0,y0,0,g,1);
+ B(Lx+.05,.3,Dz+.05,mat.yel,0,y0+Hc-.43,0,g,1);
+ for(const x of[-Lx/2+.09,Lx/2-.09])for(const z of[-Dz/2+.09,Dz/2-.09])for(const y of[y0-.01,y0+Hc-.17])B(.22,.19,.22,mat.dark,x,y,z,g,1);
+ for(const s of[-1,1])B(Lx+.02,.16,.16,mat.dark,0,y0-.005,s*(Dz/2-.06),g,1);
+ const inner=new T.Mesh(box(Lx-.16,Hc-.3,Dz-.16,1),new T.MeshStandardMaterial({color:lin(0x5a5650),roughness:.9,side:T.BackSide}));inner.position.set(0,y0+.13,0);g.add(inner);
  B(1.6,.08,.8,mat.plank,1.4,y0+.85,-.6,g,1);B(.08,.85,.7,mat.steel,.7,y0+.1,-.6,g,1);B(.08,.85,.7,mat.steel,2.1,y0+.1,-.6,g,1);
  const roll=new T.Mesh(new T.CylinderGeometry(.06,.06,.7,10),M(0xe8e3d6));roll.rotation.x=PI/2;roll.position.set(1.2,y0+.95,-.6);g.add(roll);
  const helm=new T.Mesh(new T.SphereGeometry(.18,16,10,0,PI*2,0,PI/2),mat.yel);helm.position.set(1.8,y0+.89,-.5);g.add(helm);
@@ -135,7 +136,7 @@ if(MODE==='container'){
  cone(4.4,1.8);cone(4.9,.9);
  const fp=(x,z,ry)=>{const p=new T.Group();p.position.set(x,0,z);p.rotation.y=ry;root.add(p);B(.07,2.1,.07,mat.steel,-1.17,0,0,p,1);B(.07,2.1,.07,mat.steel,1.17,0,0,p,1);B(2.36,.06,.06,mat.steel,0,2.06,0,p);for(const xx of[-1.17,1.17])B(.55,.16,.32,mat.conc,xx,0,0,p,1);decal(p,2.3,1.52,0,1.18,.02,0,tBanner);decal(p,2.3,1.52,0,1.18,-.02,PI,tBanner)};
  fp(-2.2,-2.6,0);fp(.2,-2.6,0);
- target.set(.6,1.2,0);camDir.set(.95,.38,1).normalize();camDist=14.5;
+ target.set(.8,1.25,0);camDir.set(.95,.38,1).normalize();camDist=13.5;
  let op=0,auto=0;
  update=(t,dt)=>{
   const want=RM?1:TOUCH?(Math.sin(t*.6)>-.2?1:0):(hover?1:0);
@@ -148,15 +149,15 @@ if(MODE==='container'){
 
 /* ===================== SAFETY FENCE ===================== */
 if(MODE==='fence'){
- const N=11,P=[];
+ const N=NUM,P=[];
  for(let i=0;i<N;i++){const p=new T.Group();root.add(p);const x=(i-(N-1)/2)*2.42;
   B(.07,2.1,.07,mat.steel,-1.17,0,0,p,1);B(2.36,.06,.06,mat.steel,0,2.06,0,p);B(2.36,.05,.05,mat.steel,0,.32,0,p);B(.55,.16,.32,mat.conc,-1.17,0,0,p,1);
   const bn=new T.Group();bn.position.y=1.95;p.add(bn);decal(bn,2.3,1.52,0,-.77,.025,0,tBanner);decal(bn,2.3,1.52,0,-.77,-.025,PI,tBanner);
   p.userData={x,bn};P.push(p)}
- const lamps=[2,8].map(i=>{const l=B(.16,.2,.16,mat.amber,-1.17,2.12,0,P[i],1);return l});
+ const lamps=[...new Set([Math.min(1,N-1),Math.max(0,N-2)])].map(i=>{const l=B(.16,.2,.16,mat.amber,-1.17,2.12,0,P[i],1);return l});
  const cone=(x,z)=>{const c=new T.Group();c.position.set(x,0,z);root.add(c);B(.5,.05,.5,mat.dark,0,0,0,c,1);const k=new T.Mesh(new T.ConeGeometry(.22,.75,20),mat.orange);k.position.y=.42;k.castShadow=true;c.add(k);const b=new T.Mesh(new T.CylinderGeometry(.13,.16,.12,20),mat.white);b.position.y=.5;c.add(b);return c};
- const cones=[cone(-9.5,1.2),cone(7.3,1.4),cone(8.1,.9)];
- target.set(0,1.05,0);camDir.set(.1,.12,1).normalize();camDist=30;cam.fov=14;
+ const cones=N>6?[cone(-9.5,1.2),cone(7.3,1.4),cone(8.1,.9)]:[cone(N*1.21+.3,.9)];
+ target.set(N>6?0:.35,1.05,0);camDir.set(N>6?.1:.35,.16,1).normalize();camDist=30;cam.fov=N>6?14:20;
  update=(t,dt,now)=>{
   const bt=RM?99:seen?(now-seenAt)/1000:0;
   P.forEach((p,i)=>{const k=win(bt,i*.13,i*.13+.55);p.position.set(p.userData.x,(1-k)*5,0);p.rotation.x=(1-k)*.6;p.visible=k>0;
@@ -169,11 +170,11 @@ if(MODE==='fence'){
 
 /* ===================== camera, resize, loop ===================== */
 const size=()=>{const W=innerWidth,H=innerHeight;R.setSize(W,H,false);cam.aspect=W/H;
- if(MODE==='fence'){const hf=2*Math.atan(Math.tan(cam.fov*PI/360)*cam.aspect);camDist=Math.max(10,14.8/Math.tan(hf/2),1.6/Math.tan(cam.fov*PI/360))}
+ if(MODE==='fence'){const hf=2*Math.atan(Math.tan(cam.fov*PI/360)*cam.aspect);camDist=Math.max(6,(NUM*1.21+1.7)/Math.tan(hf/2),2.2/Math.tan(cam.fov*PI/360))}
  cam.updateProjectionMatrix()};
 addEventListener('resize',size);size();
 let last=performance.now();
-const loop=now=>{requestAnimationFrame(loop);if(!vis||document.hidden){last=now;return}const dt=Math.min(.1,(now-last)/1000);last=now;
+const loop=now=>{requestAnimationFrame(loop);if(!vis||document.hidden){last=now;return}if(!seen&&now-T0>400){seen=true;seenAt=now}const dt=Math.min(.1,(now-last)/1000);last=now;
  mx+=(tmx-mx)*Math.min(1,dt*4);my+=(tmy-my)*Math.min(1,dt*4);
  update(now/1000,dt,now);
  const d=camDir.clone();d.y+=my*-.15;d.normalize();cam.position.copy(target).addScaledVector(d,camDist);cam.lookAt(target);
