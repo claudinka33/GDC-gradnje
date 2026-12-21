@@ -371,24 +371,27 @@ footer .f-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem
 .ref .ref-meta b{color:#fff}.ref .ref-meta span{color:#e2dfd7}
 .ref{min-height:300px}
 .ref-note{margin-top:.9rem;font-size:.8rem;color:#8d8a82}
-.rev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:clamp(2rem,5vw,4.5rem);margin-top:clamp(3.5rem,7vw,6rem);padding-top:clamp(2.5rem,5vw,4rem);border-top:1px solid var(--line-d)}
-.rev-title{font-size:clamp(1.8rem,3.4vw,2.8rem);text-transform:uppercase;color:var(--white);margin:.6rem 0 1rem}
+.rev{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:start;margin-top:clamp(2.5rem,5vw,4rem);padding-top:clamp(2rem,4vw,3rem);border-top:1px solid var(--line-d)}
+.rev-title{font-size:clamp(1.4rem,2.4vw,2rem);text-transform:uppercase;color:var(--white);margin:.5rem 0 .6rem}
 .rev p{color:#bdbab2;max-width:44ch}
-.rev-empty{margin-top:1.6rem;padding:1.2rem 1.4rem;border:1px dashed #4a4843;color:#bdbab2;display:flex;flex-direction:column;gap:.3rem}
-.rev-empty span{color:var(--signal);font-size:1.3rem;letter-spacing:.2em}
+.rev-empty{margin-top:1rem;color:#bdbab2;font-size:.9rem}
+.rev-empty span{color:var(--signal);letter-spacing:.15em}
+.rev-row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.rev-end{align-items:center;grid-template-columns:1fr auto}
+.rev p{font-size:.95rem}
 .stars{display:flex;gap:.3rem;margin-bottom:.4rem}
-.stars button{background:none;border:0;font-size:1.5rem;line-height:1;color:#4a4843;cursor:pointer;padding:.1rem;transition:color .15s,transform .15s}
+.stars button{background:none;border:0;font-size:1.3rem;line-height:1;color:#4a4843;cursor:pointer;padding:.1rem;transition:color .15s,transform .15s}
 .stars button.on{color:var(--signal)}.stars button:hover{transform:scale(1.15)}
 #revf .chk{display:flex;gap:.6rem;align-items:flex-start;text-transform:none;letter-spacing:0;font-family:var(--ff-body);font-size:.9rem;font-weight:400;color:#d3d0c8}
 #revf .chk input{width:20px;height:20px;margin:.1rem 0 0;flex:none}
 .rev-msg{margin:.6rem 0 0;font-weight:700;color:var(--signal)}
-#revf{padding:1.3rem 1.4rem;gap:.7rem}
+#revf{padding:1.1rem 1.3rem;gap:.6rem}
 #revf label{font-size:.68rem;margin-bottom:.3rem}
 #revf input:not([type=checkbox]){padding:.55rem .8rem;font-size:.92rem}
-#revf textarea{min-height:84px;padding:.6rem .8rem;font-size:.92rem}
-#revf .btn{min-height:44px;font-size:.82rem}
+#revf textarea{min-height:64px;padding:.6rem .8rem;font-size:.92rem}
+#revf .btn{min-height:42px;font-size:.8rem;margin-top:0;padding:0 1.2rem;white-space:nowrap}
 #revf .chk{font-size:.8rem}
-@media(max-width:900px){.rev{grid-template-columns:1fr}}
+@media(max-width:900px){.rev{grid-template-columns:1fr}}@media(max-width:560px){.rev-row,.rev-end{grid-template-columns:1fr}}
 
 /* ---------- interakcije in animacije ---------- */
 #progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--signal);transform-origin:0 50%;transform:scaleX(0);z-index:200;pointer-events:none}
@@ -668,17 +671,17 @@ footer .f-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem
         <span class="eyebrow">Mnenja strank</span>
         <h3 class="rev-title">Ste gradili z nami?</h3>
         <p>Vaša izkušnja pomaga drugim pri izbiri izvajalca. Mnenja objavimo na strani po preverjanju.</p>
-        <div class="rev-empty"><span>★★★★★</span>Bodite prvi, ki oddate mnenje.</div>
+        <div class="rev-empty"><span>★★★★★</span> Bodite prvi, ki oddate mnenje.</div>
       </div>
       <form id="revf" class="reveal" data-delay="1" novalidate>
         <div class="stars" role="radiogroup" aria-label="Ocena">
           <button type="button" data-v="1" aria-label="1 zvezdica">★</button><button type="button" data-v="2" aria-label="2 zvezdici">★</button><button type="button" data-v="3" aria-label="3 zvezdice">★</button><button type="button" data-v="4" aria-label="4 zvezdice">★</button><button type="button" data-v="5" aria-label="5 zvezdic">★</button>
         </div>
-        <div><label for="r_ime">Ime in priimek</label><input id="r_ime" required></div>
-        <div><label for="r_proj">Podjetje ali projekt</label><input id="r_proj"></div>
+        <div class="rev-row"><div><label for="r_ime">Ime in priimek</label><input id="r_ime" required></div>
+        <div><label for="r_proj">Podjetje ali projekt</label><input id="r_proj"></div></div>
         <div><label for="r_txt">Vaše mnenje</label><textarea id="r_txt" required placeholder="Kako je potekalo sodelovanje?"></textarea></div>
-        <label class="chk"><input type="checkbox" id="r_ok" required> Strinjam se z objavo mnenja in imena na spletni strani.</label>
-        <button class="btn" type="submit"><span class="dot"></span>Oddajte mnenje</button>
+        <div class="rev-row rev-end"><label class="chk"><input type="checkbox" id="r_ok" required> Strinjam se z objavo mnenja in imena.</label>
+        <button class="btn" type="submit"><span class="dot"></span>Oddajte mnenje</button></div>
         <p class="rev-msg" id="r_msg" aria-live="polite"></p>
       </form>
     </div>
