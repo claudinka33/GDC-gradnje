@@ -111,6 +111,10 @@ nav.main a{font-size:.82rem;font-weight:600;letter-spacing:.04em;text-transform:
   position:relative;padding-block:.4rem}
 nav.main a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--signal);transition:width .25s ease}
 nav.main a:hover::after,nav.main a:focus-visible::after{width:100%}
+header .btn{background:var(--signal);border-color:var(--signal);color:var(--graphite)}
+header .btn .dot{background:var(--graphite)}
+header .btn:hover{background:var(--graphite);border-color:var(--graphite);color:var(--white)}
+header .btn:hover .dot{background:var(--signal)}
 
 .btn{display:inline-flex;align-items:center;gap:.6em;font-family:var(--ff-body);
   font-weight:700;font-size:.84rem;letter-spacing:.04em;text-transform:uppercase;

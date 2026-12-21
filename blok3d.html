@@ -73,7 +73,7 @@ function init(){
  const lin=h=>new T.Color(h).convertSRGBToLinear();
  const SC=new T.Scene();const hazeDay=lin(0xc9d6df),hazeDusk=lin(0x9a8c92);SC.background=hazeDay.clone();SC.fog=new T.Fog(hazeDay.clone(),120,360);
  const cam=new T.PerspectiveCamera(34,1,.5,3000);cam.position.set(66,38,72);
- let ctl=null;if(T.OrbitControls){ctl=new T.OrbitControls(cam,R.domElement);ctl.target.set(0,10,0);ctl.enableDamping=true;ctl.maxPolarAngle=1.48;ctl.minDistance=28;ctl.maxDistance=150;ctl.autoRotate=true;ctl.autoRotateSpeed=.4;ctl.enablePan=false;if(BN){ctl.enabled=false;ctl.autoRotateSpeed=.35}}
+ let ctl=null;if(T.OrbitControls){ctl=new T.OrbitControls(cam,R.domElement);ctl.target.set(0,10,0);ctl.enableDamping=true;ctl.maxPolarAngle=1.48;ctl.minDistance=28;ctl.maxDistance=150;ctl.autoRotate=true;ctl.autoRotateSpeed=.4;ctl.enablePan=false;if(BN){ctl.enabled=false;ctl.autoRotateSpeed=.35;ctl.target.set(0,15,0);cam.position.set(74,44,80)}}
  else cam.lookAt(0,10,0);
  const hemi=new T.HemisphereLight(0xdfeaf5,0x4a5a3a,.25);SC.add(hemi);
  const sun=new T.DirectionalLight(0xffffff,2.4);sun.castShadow=true;
@@ -370,7 +370,7 @@ function init(){
  let vis=true;if(BN){try{new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(document.documentElement)}catch(e){}}
  if(reduce&&ctl){ctl.autoRotate=false;$('#rot').setAttribute('aria-pressed','false')}
  addEventListener('keydown',e=>{if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();$('#play').click()}});
- const size=()=>{const W=innerWidth,Hh=innerHeight;R.setSize(W,Hh,false);cam.aspect=W/Hh;cam.fov=W<Hh?50:34;if(BN&&W>900)cam.setViewOffset(W,Hh,-W*.24,0,W,Hh);else cam.clearViewOffset();cam.updateProjectionMatrix()};
+ const size=()=>{const W=innerWidth,Hh=innerHeight;R.setSize(W,Hh,false);cam.aspect=W/Hh;cam.fov=W<Hh?50:34;if(BN&&W>900)cam.setViewOffset(W,Hh,-W*.24,-Hh*.04,W,Hh);else cam.clearViewOffset();cam.updateProjectionMatrix()};
  addEventListener('resize',size);size();
  let last=performance.now(),hold=0;
  function loop(now){const dt=Math.min(.1,(now-last)/1000);last=now;if(!vis||document.hidden){requestAnimationFrame(loop);return}
