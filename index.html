@@ -315,9 +315,9 @@ footer .f-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem
 .sx-list a.on .ar{opacity:1;transform:rotate(-45deg)}
 .sx-list .d{grid-column:2/4;display:none;font-size:.95rem;color:#45423c;margin-top:-.4rem}
 .sx-panel{position:sticky;top:104px;background:var(--graphite);color:var(--concrete);padding:clamp(1.5rem,3vw,2.4rem);display:flex;flex-direction:column;min-height:560px}
-.sx-art{height:250px;display:grid;place-items:center;margin-bottom:1.6rem;border:1px solid #3a3834;
+.sx-art{height:250px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:1.6rem;border:1px solid #3a3834;
   background-image:radial-gradient(circle,#4a4843 1.6px,transparent 2px);background-size:28px 28px;background-position:14px 14px}
-.sx-art svg{width:86%;height:86%;fill:none;stroke:#f4f2ec;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.sx-art svg{display:block;width:auto;height:200px;max-width:88%;max-height:200px;fill:none;stroke:#f4f2ec;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
 .sx-art svg .y{stroke:var(--signal);stroke-width:2.6}
 .sx-art svg *{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1s cubic-bezier(.5,0,.2,1) forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
