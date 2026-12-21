@@ -492,7 +492,8 @@ footer .f-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem
 
 <!-- ============ GLAVA ============ -->
 <div id="progress"></div><div id="cur"></div><div id="cur2"></div>
-<header id="top">
+<span id="top" style="position:absolute;top:0;left:0"></span>
+<header>
   <div class="wrap bar">
     <a class="brand" href="#top" aria-label="GDC Gradnje — na vrh strani">
       <span class="logo-plate"><img class="logo" src="/img/logo-gdc.png" width="508" height="296" alt="GDC Gradnje d.o.o."></span>
@@ -847,6 +848,10 @@ L.addEventListener('pointerover',e=>{const a=e.target.closest('a[data-i]');if(a)
 L.addEventListener('focusin',e=>{const a=e.target.closest('a[data-i]');if(a)show(+a.dataset.i)});
 show(0);
 }
+// ---------- logotip: na začetek ----------
+document.querySelectorAll('a[href="#top"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();
+  window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  history.replaceState(null,'',location.pathname+location.search)}));
 // ---------- mnenja ----------
 {
 const f=document.getElementById('revf');if(f){let v=0;const st=[...f.querySelectorAll('.stars button')];
