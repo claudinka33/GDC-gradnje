@@ -364,18 +364,30 @@ footer .f-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem
 .ref-cat{position:absolute;top:1rem;left:1rem;background:var(--graphite);color:var(--signal);font-family:var(--ff-mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;padding:.35rem .6rem}
 .ref-meta{position:relative}.ref-meta b{display:block;font-family:var(--ff-display);font-weight:800;font-size:1.15rem;text-transform:uppercase;color:var(--graphite)}
 .ref-meta span{font-size:.85rem;color:#55524c}
+.ref-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.16,.84,.34,1)}
+.ref:hover .ref-img{transform:scale(1.06)}
+.ref::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,20,18,0) 40%,rgba(20,20,18,.85) 100%);pointer-events:none}
+.ref-meta{z-index:1}.ref-cat{z-index:1}
+.ref .ref-meta b{color:#fff}.ref .ref-meta span{color:#e2dfd7}
+.ref{min-height:300px}
 .ref-note{margin-top:.9rem;font-size:.8rem;color:#8d8a82}
-.rev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(2rem,5vw,4.5rem);margin-top:clamp(3.5rem,7vw,6rem);padding-top:clamp(2.5rem,5vw,4rem);border-top:1px solid var(--line-d)}
+.rev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:clamp(2rem,5vw,4.5rem);margin-top:clamp(3.5rem,7vw,6rem);padding-top:clamp(2.5rem,5vw,4rem);border-top:1px solid var(--line-d)}
 .rev-title{font-size:clamp(1.8rem,3.4vw,2.8rem);text-transform:uppercase;color:var(--white);margin:.6rem 0 1rem}
 .rev p{color:#bdbab2;max-width:44ch}
 .rev-empty{margin-top:1.6rem;padding:1.2rem 1.4rem;border:1px dashed #4a4843;color:#bdbab2;display:flex;flex-direction:column;gap:.3rem}
 .rev-empty span{color:var(--signal);font-size:1.3rem;letter-spacing:.2em}
 .stars{display:flex;gap:.3rem;margin-bottom:.4rem}
-.stars button{background:none;border:0;font-size:2rem;line-height:1;color:#4a4843;cursor:pointer;padding:.1rem;transition:color .15s,transform .15s}
+.stars button{background:none;border:0;font-size:1.5rem;line-height:1;color:#4a4843;cursor:pointer;padding:.1rem;transition:color .15s,transform .15s}
 .stars button.on{color:var(--signal)}.stars button:hover{transform:scale(1.15)}
 #revf .chk{display:flex;gap:.6rem;align-items:flex-start;text-transform:none;letter-spacing:0;font-family:var(--ff-body);font-size:.9rem;font-weight:400;color:#d3d0c8}
 #revf .chk input{width:20px;height:20px;margin:.1rem 0 0;flex:none}
 .rev-msg{margin:.6rem 0 0;font-weight:700;color:var(--signal)}
+#revf{padding:1.3rem 1.4rem;gap:.7rem}
+#revf label{font-size:.68rem;margin-bottom:.3rem}
+#revf input:not([type=checkbox]){padding:.55rem .8rem;font-size:.92rem}
+#revf textarea{min-height:84px;padding:.6rem .8rem;font-size:.92rem}
+#revf .btn{min-height:44px;font-size:.82rem}
+#revf .chk{font-size:.8rem}
 @media(max-width:900px){.rev{grid-template-columns:1fr}}
 
 /* ---------- interakcije in animacije ---------- */
@@ -642,14 +654,14 @@ footer .f-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem
       <p style="color:#bdbab2;font-size:1.05rem">Izbor stanovanjskih, poslovnih in industrijskih objektov, ki smo jih zgradili ali projektirali.</p>
     </div>
     <div class="ref-grid">
-      <article class="ref reveal"><svg class="ref-pic" viewBox="0 0 200 100" aria-hidden="true"><path d="M10 92h180M30 92V30h80v62M110 92V50h60v42"/><path d="M42 42h14M42 58h14M42 74h14M70 42h14M70 58h14M70 74h14M124 62h12M124 76h12M148 62h12M148 76h12"/><path class="y" d="M30 30h80"/></svg><span class="ref-cat">Poslovni objekt</span><div class="ref-meta"><b>APLAST</b><span>Žalec · poslovna stavba</span></div></article>
-      <article class="ref reveal" data-delay="1"><svg class="ref-pic" viewBox="0 0 200 100" aria-hidden="true"><path d="M10 92h180M40 92V26h120v66"/><path d="M40 48h120M40 70h120M70 26v66M100 26v66M130 26v66"/><path class="y" d="M100 92v-14h-14"/></svg><span class="ref-cat">Stanovanjski objekt</span><div class="ref-meta"><b>Večstanovanjski objekt Tepanje</b><span>Tepanje · novogradnja</span></div></article>
-      <article class="ref reveal" data-delay="2"><svg class="ref-pic" viewBox="0 0 200 100" aria-hidden="true"><path d="M10 92h180M24 92V50l30-18v18l30-18v18l30-18v60"/><path d="M114 92V40h28v52M150 92V60h30v32"/><path class="y" d="M128 40V12M122 18h12"/></svg><span class="ref-cat">Industrija</span><div class="ref-meta"><b>Cinkarna</b><span>objekt za proizvodnjo CO₂ · industrija</span></div></article>
-      <article class="ref reveal"><svg class="ref-pic" viewBox="0 0 200 100" aria-hidden="true"><path d="M10 92h180M20 40h140v8H20zM34 48v44M146 48v44"/><path d="M70 92V64h16v28M104 92V64h16v28"/><path class="y" d="M20 40h140"/></svg><span class="ref-cat">Poslovni objekt</span><div class="ref-meta"><b>Petrol Žalec</b><span>Žalec · bencinski servis</span></div></article>
-      <article class="ref reveal" data-delay="1"><svg class="ref-pic" viewBox="0 0 200 100" aria-hidden="true"><path d="M10 92h180M24 92V52l38-26 38 26v40M100 92V52l38-26 38 26v40"/><path d="M50 92V70h20v22M126 92V70h20v22"/><path class="y" d="M100 52v40"/></svg><span class="ref-cat">Stanovanjski objekt</span><div class="ref-meta"><b>Dvojčka Polzela</b><span>Polzela · 4 stanovanjske enote</span></div></article>
-      <article class="ref reveal" data-delay="2"><svg class="ref-pic" viewBox="0 0 200 100" aria-hidden="true"><path d="M10 92h180M24 92V44h152v48"/><path d="M24 44l24-18h104l24 18M48 26v18M76 26v18M104 26v18M132 26v18M152 26v18"/><path class="y" d="M80 92V62h40v30"/></svg><span class="ref-cat">Industrija</span><div class="ref-meta"><b>Hala Glušič</b><span>skladiščni objekt</span></div></article>
+      <article class="ref reveal"><img class="ref-img" src="/img/ref-aplast.webp" alt="APLAST, Žalec – ilustrativni prikaz" loading="lazy" width="1200" height="675"><span class="ref-cat">Poslovni objekt</span><div class="ref-meta"><b>APLAST</b><span>Žalec · poslovna stavba</span></div></article>
+      <article class="ref reveal" data-delay="1"><img class="ref-img" src="/img/ref-tepanje.webp" alt="Večstanovanjski objekt Tepanje – ilustrativni prikaz" loading="lazy" width="1200" height="675"><span class="ref-cat">Stanovanjski objekt</span><div class="ref-meta"><b>Večstanovanjski objekt Tepanje</b><span>Tepanje · novogradnja</span></div></article>
+      <article class="ref reveal" data-delay="2"><img class="ref-img" src="/img/ref-cinkarna.webp" alt="Cinkarna – ilustrativni prikaz" loading="lazy" width="1200" height="675"><span class="ref-cat">Industrija</span><div class="ref-meta"><b>Cinkarna</b><span>objekt za proizvodnjo CO₂ · industrija</span></div></article>
+      <article class="ref reveal"><img class="ref-img" src="/img/ref-petrol.webp" alt="Petrol Žalec – ilustrativni prikaz" loading="lazy" width="1200" height="675"><span class="ref-cat">Poslovni objekt</span><div class="ref-meta"><b>Petrol Žalec</b><span>Žalec · bencinski servis</span></div></article>
+      <article class="ref reveal" data-delay="1"><img class="ref-img" src="/img/ref-polzela.webp" alt="Dvojčka Polzela – ilustrativni prikaz" loading="lazy" width="1200" height="675"><span class="ref-cat">Stanovanjski objekt</span><div class="ref-meta"><b>Dvojčka Polzela</b><span>Polzela · 4 stanovanjske enote</span></div></article>
+      <article class="ref reveal" data-delay="2"><img class="ref-img" src="/img/ref-glusic.webp" alt="Hala Glušič – ilustrativni prikaz" loading="lazy" width="1200" height="675"><span class="ref-cat">Industrija</span><div class="ref-meta"><b>Hala Glušič</b><span>skladiščni objekt</span></div></article>
     </div>
-    <p class="ref-note">Fotografije objektov dodajamo sproti.</p>
+    <p class="ref-note">Slike so ilustrativne – nadomestimo jih s fotografijami izvedenih objektov.</p>
 
     <div class="rev" id="mnenja">
       <div class="reveal">
