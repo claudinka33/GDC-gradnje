@@ -300,6 +300,42 @@ footer nav a:hover{color:var(--signal)}
 footer .f-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:2.5rem;
   padding-top:1.4rem;border-top:1px solid rgba(233,230,223,.08);font-family:var(--ff-mono);font-size:.7rem;letter-spacing:.04em}
 
+/* ---------- storitve: seznam + ilustracija ---------- */
+.sx{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(2rem,4vw,4.5rem);align-items:start}
+.sx-list{list-style:none;margin:0;padding:0;border-top:2px solid var(--graphite)}
+.sx-list a{display:grid;grid-template-columns:46px minmax(0,1fr) 34px;align-items:center;gap:1.1rem;padding:1.05rem .9rem;border-bottom:1px solid rgba(34,33,31,.22);position:relative;overflow:hidden;color:var(--graphite)}
+.sx-list a::before{content:"";position:absolute;inset:0;background:var(--signal);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.16,.84,.34,1)}
+.sx-list a>*{position:relative}
+.sx-list a.on::before{transform:scaleX(1)}
+.sx-list .ic svg{width:38px;height:38px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.sx-list .t{font-family:var(--ff-display);font-weight:900;text-transform:uppercase;font-size:clamp(1.2rem,2.2vw,2rem);line-height:1.05;letter-spacing:-.01em;transition:transform .35s cubic-bezier(.16,.84,.34,1)}
+.sx-list .t small{display:inline-block;margin-left:.6rem;vertical-align:middle;font-family:var(--ff-mono);font-size:.62rem;letter-spacing:.12em;background:var(--graphite);color:var(--signal);padding:.25rem .5rem}
+.sx-list a.on .t{transform:translateX(8px)}
+.sx-list .ar{justify-self:end;font-size:1.5rem;opacity:.3;transition:transform .35s,opacity .35s}
+.sx-list a.on .ar{opacity:1;transform:rotate(-45deg)}
+.sx-list .d{grid-column:2/4;display:none;font-size:.95rem;color:#45423c;margin-top:-.4rem}
+.sx-panel{position:sticky;top:104px;background:var(--graphite);color:var(--concrete);padding:clamp(1.5rem,3vw,2.4rem);display:flex;flex-direction:column;min-height:560px}
+.sx-art{height:250px;display:grid;place-items:center;margin-bottom:1.6rem;border:1px solid #3a3834;
+  background-image:radial-gradient(circle,#4a4843 1.6px,transparent 2px);background-size:28px 28px;background-position:14px 14px}
+.sx-art svg{width:86%;height:86%;fill:none;stroke:#f4f2ec;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.sx-art svg .y{stroke:var(--signal);stroke-width:2.6}
+.sx-art svg *{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1s cubic-bezier(.5,0,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.sx-txt{display:flex;flex-direction:column;flex:1;animation:sxin .5s ease both}
+@keyframes sxin{from{opacity:0;transform:translateY(10px)}}
+.sx-txt .k{font-family:var(--ff-mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--signal)}
+.sx-txt h3{font-size:clamp(1.6rem,2.6vw,2.3rem);text-transform:uppercase;color:#fff;margin:.4rem 0 .7rem;line-height:1.05}
+.sx-txt p{color:#cfccc4;margin:0 0 1.1rem}
+.sx-txt ul{list-style:none;margin:0 0 1.6rem;padding:0;display:grid;gap:.55rem}
+.sx-txt li{display:flex;gap:.7rem;align-items:baseline;color:#e9e6df}
+.sx-txt li::before{content:"";width:9px;height:9px;background:var(--signal);flex:none;transform:translateY(-1px)}
+.sx-txt .acts{margin-top:auto;display:flex;flex-wrap:wrap;gap:.8rem}
+.sx-txt .btn{background:var(--signal);border-color:var(--signal);color:var(--graphite)}
+.sx-txt .btn .dot{background:var(--graphite)}
+.sx-txt .btn--ghost{background:transparent;border-color:#5a5852;color:#f4f2ec}
+@media(max-width:900px){.sx{grid-template-columns:1fr}.sx-panel{display:none}.sx-list .d{display:block}.sx-list a{padding:1rem .4rem}}
+@media(prefers-reduced-motion:reduce){.sx-art svg *{animation:none;stroke-dashoffset:0}.sx-txt{animation:none}}
+
 /* ---------- interakcije in animacije ---------- */
 #progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--signal);transform-origin:0 50%;transform:scaleX(0);z-index:200;pointer-events:none}
 .gridlines{will-change:background-position}
@@ -462,50 +498,15 @@ footer .f-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem
         <span class="eyebrow">Gradbene & strokovne storitve</span>
         <h2 class="section-title" style="margin-top:.6rem">Kaj gradimo</h2>
       </div>
-      <p style="color:#55524c;font-size:1.05rem">Sedem področij, en izvajalec. Vsako fazo vodimo z lastnim strokovnim kadrom.</p>
+      <p style="color:#55524c;font-size:1.05rem">Osem področij, en izvajalec. Vsako fazo vodimo z lastnim strokovnim kadrom.</p>
     </div>
 
-    <div class="svc-grid">
-      <a class="svc reveal" href="#kontakt">
-        <span class="tie"></span><h3>Gradbena dela</h3>
-        <p>Od temeljev do strehe — stanovanjski, poslovni in industrijski objekti.</p>
-        <span class="go">Povpraševanje →</span>
-      </a>
-      <a class="svc svc--feat reveal" data-delay="1" href="#beton">
-        <span class="tag">Specialnost</span>
-        <span class="tie"></span><h3>Vidni beton</h3>
-        <p>Betonske površine kot dekorativni element prostora ali objekta.</p>
-        <span class="go">Več →</span>
-      </a>
-      <a class="svc reveal" data-delay="2" href="#kontakt">
-        <span class="tie"></span><h3>Gradbeno projektiranje</h3>
-        <p>Statika, arhitektura in funkcionalnost objekta v enem načrtu.</p>
-        <span class="go">Povpraševanje →</span>
-      </a>
-      <a class="svc reveal" href="#kontakt">
-        <span class="tie"></span><h3>Lasersko skeniranje</h3>
-        <p>Oblak točk in zračno snemanje za digitalni model vsake podrobnosti.</p>
-        <span class="go">Povpraševanje →</span>
-      </a>
-      <a class="svc reveal" data-delay="1" href="#kontakt">
-        <span class="tie"></span><h3>Gradbeni nadzor</h3>
-        <p>Strokovni nadzor in svetovanje skozi celoten potek gradnje.</p>
-        <span class="go">Povpraševanje →</span>
-      </a>
-      <a class="svc reveal" data-delay="2" href="#kontakt">
-        <span class="tie"></span><h3>Nadstreški & jeklene konstrukcije</h3>
-        <p>Načrtovanje in montaža jeklenih konstrukcij ter otroških igral.</p>
-        <span class="go">Povpraševanje →</span>
-      </a>
-      <a class="svc reveal" href="#oprema">
-        <span class="tie"></span><h3>Avtodvigalo</h3>
-        <p>Hitri, varni in natančni dvigi s sodobno floto avtodvigal.</p>
-        <span class="go">Oprema →</span>
-      </a>
-      <div class="svc svc--wide reveal" data-delay="1" style="background:var(--signal);color:var(--graphite);justify-content:center">
-        <h3 style="color:var(--graphite)">Vodenje celotnega projekta</h3>
-        <p style="color:#5a4a12">Prevzamemo koordinacijo vseh faz — vi imate enega sogovornika.</p>
-      </div>
+    <div class="sx">
+      <ul class="sx-list reveal" id="sxList"></ul>
+      <aside class="sx-panel reveal" data-delay="1" aria-live="polite">
+        <div class="sx-art" id="sxArt"></div>
+        <div class="sx-txt" id="sxTxt"></div>
+      </aside>
     </div>
   </div>
 </section>
@@ -698,6 +699,43 @@ nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
   nav.classList.remove('open');burger.classList.remove('open');burger.setAttribute('aria-expanded',false);
 }));
 
+// ---------- storitve ----------
+{
+const IC={gr:'<path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/>',vb:'<rect x="3" y="4" width="18" height="16"/><circle cx="7.5" cy="8.5" r="1"/><circle cx="16.5" cy="8.5" r="1"/><circle cx="7.5" cy="15.5" r="1"/><circle cx="16.5" cy="15.5" r="1"/><path d="M12 4v16"/>',
+ pr:'<path d="M3 21V8l9-5 9 5v13"/><path d="M3 8l9 5 9-5M12 13v8"/>',ls:'<circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.5 2.5M16.5 16.5 19 19M19 5l-2.5 2.5M7.5 16.5 5 19"/>',
+ nz:'<path d="M9 11l2 2 4-4"/><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',jk:'<path d="M3 20h18M5 20V9h14v11M5 9l14 11M19 9 5 20M3 9l9-5 9 5"/>',
+ dv:'<path d="M6 21V4h2v17M4 21h6M8 5h13M8 5l5 4M17 5v7M15 12h4v3h-4z"/>',vo:'<circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M7.3 11l9.4-5M7.3 13l9.4 5"/>'};
+const D=[
+ {i:'gr',t:'Gradbena dela',k:'Od temeljev do strehe',d:'Stanovanjski, poslovni in industrijski objekti, zgrajeni z lastno operativo.',p:['Stanovanjski in večstanovanjski objekti','Industrijske hale in skladišča','Prenove in sanacije'],h:'#kontakt',
+  a:'<path d="M15 185h270"/><path d="M45 185V95h120v90M45 125h120M45 155h120M85 95v90M125 95v90"/><path class="y" d="M215 185V30M195 30h90M215 48l22-18M268 30v42M260 72h16v12h-16z"/><path class="y" d="M205 185h20"/>'},
+ {i:'vb',t:'Vidni beton',k:'Naša specialnost',tag:'Specialnost',d:'Beton kot konstrukcija in oblikovni element hkrati, s skrbno načrtovanim opažem.',p:['Stene in stropi v vidnem betonu','Fasade, stopnice in podesti','Pulti, klopi in urbana oprema'],h:'#beton',
+  a:'<rect x="40" y="25" width="220" height="150"/><path d="M150 25v150M40 100h220"/><circle class="y" cx="75" cy="55" r="5"/><circle class="y" cx="115" cy="55" r="5"/><circle class="y" cx="185" cy="55" r="5"/><circle class="y" cx="225" cy="55" r="5"/><circle class="y" cx="75" cy="140" r="5"/><circle class="y" cx="115" cy="140" r="5"/><circle class="y" cx="185" cy="140" r="5"/><circle class="y" cx="225" cy="140" r="5"/>'},
+ {i:'pr',t:'Gradbeno projektiranje',k:'3D modeliranje in BIM',d:'Arhitektura in statika v našem projektivnem biroju, usklajena z gradbiščem.',p:['Arhitekturno in statično projektiranje','3D modeliranje in BIM','Delavniški načrti jeklenih konstrukcij'],h:'#kontakt',
+  a:'<rect x="30" y="20" width="240" height="150"/><path d="M30 55h240M75 55v115M75 100h115v70M190 55v45M220 100h50"/><path class="y" d="M105 150l40-35 40 35M125 150v-18h40v18"/><path d="M30 188h240M30 182v12M270 182v12"/>'},
+ {i:'ls',t:'Lasersko skeniranje',k:'Oblak točk in VR',d:'Natančen 3D posnetek obstoječega stanja kot zanesljiva podlaga za projekt.',p:['Oblak točk obstoječih objektov','3D model iz skeniranih podatkov','Ogled projekta v virtualni resničnosti'],h:'#kontakt',
+  a:'<path d="M20 185h260"/><path d="M200 185V75h70v110M200 110h70M235 75v110"/><path d="M80 185l-25-45M80 185l25-45M80 185v-45M66 140h28v-26H66z"/><path class="y" d="M94 122L200 80M94 122L200 130M94 122L200 175"/><circle class="y" cx="200" cy="80" r="3"/><circle class="y" cx="200" cy="130" r="3"/><circle class="y" cx="200" cy="175" r="3"/>'},
+ {i:'nz',t:'Gradbeni nadzor',k:'Kakovost in skladnost',d:'Strokovni in finančni nadzor skozi vse faze, od načrtovanja do izvedbe.',p:['Nadzor kakovosti in skladnosti','Finančni nadzor proračuna','Kontrole materialov in del'],h:'#kontakt',
+  a:'<rect x="45" y="20" width="135" height="165"/><path d="M80 60h75M80 95h75M80 130h45"/><path class="y" d="M58 60l6 6 9-11M58 95l6 6 9-11"/><circle cx="200" cy="125" r="45"/><path class="y" d="M232 157l40 36"/>'},
+ {i:'jk',t:'Nadstreški in jeklene konstrukcije',k:'Trdnost in vzdržljivost',d:'Jeklene konstrukcije po meri, od izračuna in delavniških načrtov do montaže.',p:['Nosilne jeklene konstrukcije','Nadstreški, terase in pergole','Otroška igrala'],h:'#kontakt',
+  a:'<path d="M15 185h270"/><path d="M50 185V85M250 185V85"/><path class="y" d="M35 85h230M35 85l30-35h170l30 35M65 50v35M105 50v35M145 50v35M185 50v35M225 50v35M65 85l40-35M105 85l40-35M145 85l40-35M185 85l40-35"/>'},
+ {i:'dv',t:'Avtodvigalo',k:'Dvig do 32 m',d:'Varni dvigi in prevozi z lastnimi vozili in izkušenim upravljavcem.',p:['FASSI 545: do 8.000 kg in 32 m višine','Tovornjak tridem do 12.000 kg','PALFINGER za ozke dostope'],h:'#oprema',
+  a:'<path d="M25 160h175v-32H25zM200 160h55v-42l-16-22h-39z"/><circle cx="60" cy="172" r="14"/><circle cx="105" cy="172" r="14"/><circle cx="228" cy="172" r="14"/><path class="y" d="M70 128L235 25M235 25v62M226 87h18v16h-18z"/>'},
+ {i:'vo',t:'Vodenje celotnega projekta',k:'En sogovornik',d:'Prevzamemo koordinacijo vseh faz, vi pa imate enega sogovornika in en terminski plan.',p:['En sogovornik za vse faze','Terminski plan in koordinacija','Predaja z dokumentacijo'],h:'#kontakt',
+  a:'<circle cx="50" cy="100" r="22"/><circle cx="150" cy="45" r="22"/><circle cx="150" cy="155" r="22"/><circle class="y" cx="250" cy="100" r="28"/><path d="M70 89l60-33M70 111l60 33M170 56l55 32M170 144l55-32"/><path class="y" d="M238 100l8 8 15-17"/>'}
+];
+const L=document.getElementById('sxList'),art=document.getElementById('sxArt'),txt=document.getElementById('sxTxt');
+L.innerHTML=D.map((x,i)=>`<li><a href="${x.h}" data-i="${i}"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[x.i]}</svg></span><span class="t">${x.t}${x.tag?`<small>${x.tag}</small>`:''}</span><span class="ar" aria-hidden="true">→</span><span class="d">${x.d}</span></a></li>`).join('');
+let cur=-1;
+const show=i=>{if(i===cur)return;cur=i;const x=D[i];
+  L.querySelectorAll('a').forEach((a,j)=>a.classList.toggle('on',j===i));
+  art.innerHTML=`<svg viewBox="0 0 300 200" aria-hidden="true">${x.a}</svg>`;
+  art.querySelectorAll('svg *').forEach((el,j)=>{el.setAttribute('pathLength','1');el.style.animationDelay=(j*.05)+'s'});
+  txt.innerHTML=`<span class="k">${x.k}</span><h3>${x.t}</h3><p>${x.d}</p><ul>${x.p.map(q=>`<li>${q}</li>`).join('')}</ul><div class="acts"><a class="btn" href="#kontakt"><span class="dot"></span>Pošljite povpraševanje</a>${x.h!=='#kontakt'?`<a class="btn btn--ghost" href="${x.h}"><span class="dot"></span>Več</a>`:''}</div>`;
+  txt.style.animation='none';void txt.offsetWidth;txt.style.animation='';};
+L.addEventListener('pointerover',e=>{const a=e.target.closest('a[data-i]');if(a)show(+a.dataset.i)});
+L.addEventListener('focusin',e=>{const a=e.target.closest('a[data-i]');if(a)show(+a.dataset.i)});
+show(0);
+}
 // ---------- animacije ----------
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches, FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
 // razdeli naslove na besede
