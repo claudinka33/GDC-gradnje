@@ -338,11 +338,45 @@ footer .f-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem
 
 /* ---------- 3D okraski ---------- */
 .deco iframe{display:block;width:100%;height:100%;border:0;background:transparent}
-.deco-row{display:flex;justify-content:space-between;align-items:center;gap:2rem}
-.deco-truck{flex:0 1 560px;height:400px;margin:0 0 1.5rem}
+.deco-row{display:flex;justify-content:space-between;align-items:flex-start;gap:2rem}
+.deco-truck{position:absolute;top:0;right:0;width:min(1000px,66%);height:min(760px,62vw);z-index:3;pointer-events:none}
+#oprema .equip{margin-top:clamp(9rem,17vw,15rem)}
 .deco-cont{flex:0 1 380px;height:230px;margin:-2.5rem 0 -1rem}
 .deco-fence{position:absolute;right:clamp(16px,4vw,64px);bottom:0;width:min(480px,38vw);height:150px;pointer-events:none}
-@media(max-width:900px){.deco-row{flex-direction:column;align-items:stretch}.deco-truck{flex:none;height:240px;margin:0}.deco-cont{display:none}.deco-fence{display:none}}
+@media(max-width:900px){.deco-row{flex-direction:column;align-items:stretch}.deco-truck{position:relative;width:auto;height:420px;margin:0 0 -140px}#oprema .equip{margin-top:2rem}.deco-cont{display:none}.deco-fence{display:none}}
+
+/* ---------- faze, reference, mnenja ---------- */
+.one-line{white-space:nowrap}
+@media(max-width:560px){.one-line{white-space:normal}}
+.phase{display:flex;flex-direction:column}
+.phase .pic{width:100%;max-width:170px;height:84px;margin:1.2rem 0 .2rem;fill:none;stroke:#d9d6ce;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.phase .pic .y{stroke:var(--signal);stroke-width:2.2}
+.phase ul{list-style:none;margin:1.1rem 0 0;padding:1rem 0 0;border-top:1px solid #3a3935;display:grid;gap:.45rem}
+.phase li{font-size:.86rem;color:#d9d6ce;display:flex;gap:.55rem;align-items:baseline}
+.phase li::before{content:"";width:7px;height:7px;background:var(--signal);flex:none}
+.phase p{color:#b5b2aa}
+.proc-cta{margin-top:1.6rem;display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;justify-content:space-between;padding:1.3rem 1.6rem;background:var(--signal);color:var(--graphite)}
+.proc-cta .btn{background:var(--graphite);border-color:var(--graphite);color:var(--white)}
+.ref{aspect-ratio:auto;min-height:280px;display:flex;flex-direction:column;justify-content:flex-end;place-items:initial;padding:1.4rem;background:var(--concrete-2)}
+.ref-pic{position:absolute;left:8%;right:8%;top:14%;height:52%;width:84%;fill:none;stroke:#55524c;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s cubic-bezier(.16,.84,.34,1)}
+.ref-pic .y{stroke:#c98a00;stroke-width:2.2}
+.ref:hover .ref-pic{transform:translateY(-6px) scale(1.04)}
+.ref-cat{position:absolute;top:1rem;left:1rem;background:var(--graphite);color:var(--signal);font-family:var(--ff-mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;padding:.35rem .6rem}
+.ref-meta{position:relative}.ref-meta b{display:block;font-family:var(--ff-display);font-weight:800;font-size:1.15rem;text-transform:uppercase;color:var(--graphite)}
+.ref-meta span{font-size:.85rem;color:#55524c}
+.ref-note{margin-top:.9rem;font-size:.8rem;color:#8d8a82}
+.rev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(2rem,5vw,4.5rem);margin-top:clamp(3.5rem,7vw,6rem);padding-top:clamp(2.5rem,5vw,4rem);border-top:1px solid var(--line-d)}
+.rev-title{font-size:clamp(1.8rem,3.4vw,2.8rem);text-transform:uppercase;color:var(--white);margin:.6rem 0 1rem}
+.rev p{color:#bdbab2;max-width:44ch}
+.rev-empty{margin-top:1.6rem;padding:1.2rem 1.4rem;border:1px dashed #4a4843;color:#bdbab2;display:flex;flex-direction:column;gap:.3rem}
+.rev-empty span{color:var(--signal);font-size:1.3rem;letter-spacing:.2em}
+.stars{display:flex;gap:.3rem;margin-bottom:.4rem}
+.stars button{background:none;border:0;font-size:2rem;line-height:1;color:#4a4843;cursor:pointer;padding:.1rem;transition:color .15s,transform .15s}
+.stars button.on{color:var(--signal)}.stars button:hover{transform:scale(1.15)}
+#revf .chk{display:flex;gap:.6rem;align-items:flex-start;text-transform:none;letter-spacing:0;font-family:var(--ff-body);font-size:.9rem;font-weight:400;color:#d3d0c8}
+#revf .chk input{width:20px;height:20px;margin:.1rem 0 0;flex:none}
+.rev-msg{margin:.6rem 0 0;font-weight:700;color:var(--signal)}
+@media(max-width:900px){.rev{grid-template-columns:1fr}}
 
 /* ---------- interakcije in animacije ---------- */
 #progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--signal);transform-origin:0 50%;transform:scaleX(0);z-index:200;pointer-events:none}
@@ -524,17 +558,20 @@ footer .f-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem
 <section class="section" id="pristop">
   <div class="gridlines"></div>
   <div class="wrap">
-    <div class="reveal" style="max-width:46ch">
-      <span class="eyebrow">Kako delamo</span>
-      <h2 class="section-title" style="margin-top:.6rem">Štiri faze, en tim</h2>
-      <p style="color:var(--steel);margin-top:1rem">Ker vse faze izvajamo sami, se odgovornost ne izgublja med podizvajalci. En postopek od načrta do ključa.</p>
+    <div class="svc-head reveal">
+      <div>
+        <span class="eyebrow">Kako delamo</span>
+        <h2 class="section-title one-line" style="margin-top:.6rem">Štiri faze, en tim</h2>
+      </div>
+      <p style="color:#55524c;font-size:1.05rem;max-width:44ch">Ker vse faze izvajamo sami, se odgovornost ne izgublja med podizvajalci. En postopek od načrta do ključa.</p>
     </div>
     <div class="proc-grid"><span class="proc-line" id="procLine"></span>
-      <div class="phase reveal"><span class="num">01</span><h3>Projektiranje</h3><p>V lastnem biroju pripravimo statiko, arhitekturo in tehnično dokumentacijo.</p></div>
-      <div class="phase reveal" data-delay="1"><span class="num">02</span><h3>Skeniranje & model</h3><p>Z laserskim in zračnim snemanjem ustvarimo oblak točk ter 3D model.</p></div>
-      <div class="phase reveal" data-delay="2"><span class="num">03</span><h3>Izvedba</h3><p>Lastna operativa z lastnimi resursi izvede vse vrste gradbenih del.</p></div>
-      <div class="phase reveal" data-delay="3"><span class="num">04</span><h3>Nadzor & predaja</h3><p>Strokovni nadzor in svetovanje vse do predaje dokončanega objekta.</p></div>
+      <div class="phase reveal"><span class="num">01</span><svg class="pic" viewBox="0 0 120 70" aria-hidden="true"><rect x="10" y="8" width="100" height="54"/><path d="M10 22h100M30 22v40M30 40h45v22M75 22v18"/><path class="y" d="M42 56l14-12 14 12"/></svg><h3>Projektiranje</h3><p>V lastnem biroju pripravimo statiko, arhitekturo in tehnično dokumentacijo.</p><ul><li>Arhitektura in statika</li><li>3D model in BIM</li><li>Tehnična dokumentacija</li></ul></div>
+      <div class="phase reveal" data-delay="1"><span class="num">02</span><svg class="pic" viewBox="0 0 120 70" aria-hidden="true"><path d="M8 64h104M80 64V26h28v38M94 26v38"/><path d="M30 64l-9-16M30 64l9-16M30 64V48M24 48h12V38H24z"/><path class="y" d="M36 42l44-14M36 42l44 6M36 42l44 22"/></svg><h3>Skeniranje & model</h3><p>Z laserskim in zračnim snemanjem ustvarimo oblak točk ter 3D model.</p><ul><li>Lasersko skeniranje</li><li>Zračno snemanje</li><li>Oblak točk in 3D model</li></ul></div>
+      <div class="phase reveal" data-delay="2"><span class="num">03</span><svg class="pic" viewBox="0 0 120 70" aria-hidden="true"><path d="M8 64h104M20 64V34h44v30M20 49h44M42 34v30"/><path class="y" d="M84 64V8M74 8h38M84 16l10-8M104 8v16M100 24h8v6h-8z"/></svg><h3>Izvedba</h3><p>Lastna operativa z lastnimi resursi izvede vse vrste gradbenih del.</p><ul><li>Lastna operativa</li><li>Vidni beton in konstrukcije</li><li>Avtodvigala in mehanizacija</li></ul></div>
+      <div class="phase reveal" data-delay="3"><span class="num">04</span><svg class="pic" viewBox="0 0 120 70" aria-hidden="true"><path d="M12 64h96M24 64V30l26-18 26 18v34M40 64V46h20v18"/><path class="y" d="M84 40l8 8 16-18"/></svg><h3>Nadzor & predaja</h3><p>Strokovni nadzor in svetovanje vse do predaje dokončanega objekta.</p><ul><li>Strokovni nadzor</li><li>Svetovanje</li><li>Predaja objekta</li></ul></div>
     </div>
+    <div class="proc-cta reveal"><span><b>Imate projekt v kateri koli fazi?</b> Vključimo se lahko tudi samo v posamezno fazo.</span><a class="btn" href="#kontakt"><span class="dot"></span>Pogovorimo se</a></div>
   </div>
 </section>
 
@@ -602,16 +639,36 @@ footer .f-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem
         <span class="eyebrow">Reference</span>
         <h2 class="section-title" style="margin-top:.6rem">Izvedeni projekti</h2>
       </div>
-      <p style="color:#9a978f">Izbor gradbenih in projektivnih del. Galerijo zamenjajte z lastnimi fotografijami objektov.</p>
+      <p style="color:#bdbab2;font-size:1.05rem">Izbor stanovanjskih, poslovnih in industrijskih objektov, ki smo jih zgradili ali projektirali.</p>
     </div>
-    <!-- ZAMENJAJ vsak .ref z <img> prave reference -->
     <div class="ref-grid">
-      <div class="ref reveal"><div class="ties"></div><div class="meta"><b>Projekt 01</b>Tip · lokacija · leto</div></div>
-      <div class="ref reveal" data-delay="1"><div class="ties"></div><div class="meta"><b>Projekt 02</b>Tip · lokacija · leto</div></div>
-      <div class="ref reveal" data-delay="2"><div class="ties"></div><div class="meta"><b>Projekt 03</b>Tip · lokacija · leto</div></div>
-      <div class="ref reveal"><div class="ties"></div><div class="meta"><b>Projekt 04</b>Tip · lokacija · leto</div></div>
-      <div class="ref reveal" data-delay="1"><div class="ties"></div><div class="meta"><b>Projekt 05</b>Tip · lokacija · leto</div></div>
-      <div class="ref reveal" data-delay="2"><div class="ties"></div><div class="meta"><b>Projekt 06</b>Tip · lokacija · leto</div></div>
+      <article class="ref reveal"><svg class="ref-pic" viewBox="0 0 200 100" aria-hidden="true"><path d="M10 92h180M30 92V30h80v62M110 92V50h60v42"/><path d="M42 42h14M42 58h14M42 74h14M70 42h14M70 58h14M70 74h14M124 62h12M124 76h12M148 62h12M148 76h12"/><path class="y" d="M30 30h80"/></svg><span class="ref-cat">Poslovni objekt</span><div class="ref-meta"><b>APLAST</b><span>Žalec · poslovna stavba</span></div></article>
+      <article class="ref reveal" data-delay="1"><svg class="ref-pic" viewBox="0 0 200 100" aria-hidden="true"><path d="M10 92h180M40 92V26h120v66"/><path d="M40 48h120M40 70h120M70 26v66M100 26v66M130 26v66"/><path class="y" d="M100 92v-14h-14"/></svg><span class="ref-cat">Stanovanjski objekt</span><div class="ref-meta"><b>Večstanovanjski objekt Tepanje</b><span>Tepanje · novogradnja</span></div></article>
+      <article class="ref reveal" data-delay="2"><svg class="ref-pic" viewBox="0 0 200 100" aria-hidden="true"><path d="M10 92h180M24 92V50l30-18v18l30-18v18l30-18v60"/><path d="M114 92V40h28v52M150 92V60h30v32"/><path class="y" d="M128 40V12M122 18h12"/></svg><span class="ref-cat">Industrija</span><div class="ref-meta"><b>Cinkarna</b><span>objekt za proizvodnjo CO₂ · industrija</span></div></article>
+      <article class="ref reveal"><svg class="ref-pic" viewBox="0 0 200 100" aria-hidden="true"><path d="M10 92h180M20 40h140v8H20zM34 48v44M146 48v44"/><path d="M70 92V64h16v28M104 92V64h16v28"/><path class="y" d="M20 40h140"/></svg><span class="ref-cat">Poslovni objekt</span><div class="ref-meta"><b>Petrol Žalec</b><span>Žalec · bencinski servis</span></div></article>
+      <article class="ref reveal" data-delay="1"><svg class="ref-pic" viewBox="0 0 200 100" aria-hidden="true"><path d="M10 92h180M24 92V52l38-26 38 26v40M100 92V52l38-26 38 26v40"/><path d="M50 92V70h20v22M126 92V70h20v22"/><path class="y" d="M100 52v40"/></svg><span class="ref-cat">Stanovanjski objekt</span><div class="ref-meta"><b>Dvojčka Polzela</b><span>Polzela · 4 stanovanjske enote</span></div></article>
+      <article class="ref reveal" data-delay="2"><svg class="ref-pic" viewBox="0 0 200 100" aria-hidden="true"><path d="M10 92h180M24 92V44h152v48"/><path d="M24 44l24-18h104l24 18M48 26v18M76 26v18M104 26v18M132 26v18M152 26v18"/><path class="y" d="M80 92V62h40v30"/></svg><span class="ref-cat">Industrija</span><div class="ref-meta"><b>Hala Glušič</b><span>skladiščni objekt</span></div></article>
+    </div>
+    <p class="ref-note">Fotografije objektov dodajamo sproti.</p>
+
+    <div class="rev" id="mnenja">
+      <div class="reveal">
+        <span class="eyebrow">Mnenja strank</span>
+        <h3 class="rev-title">Ste gradili z nami?</h3>
+        <p>Vaša izkušnja pomaga drugim pri izbiri izvajalca. Mnenja objavimo na strani po preverjanju.</p>
+        <div class="rev-empty"><span>★★★★★</span>Bodite prvi, ki oddate mnenje.</div>
+      </div>
+      <form id="revf" class="reveal" data-delay="1" novalidate>
+        <div class="stars" role="radiogroup" aria-label="Ocena">
+          <button type="button" data-v="1" aria-label="1 zvezdica">★</button><button type="button" data-v="2" aria-label="2 zvezdici">★</button><button type="button" data-v="3" aria-label="3 zvezdice">★</button><button type="button" data-v="4" aria-label="4 zvezdice">★</button><button type="button" data-v="5" aria-label="5 zvezdic">★</button>
+        </div>
+        <div><label for="r_ime">Ime in priimek</label><input id="r_ime" required></div>
+        <div><label for="r_proj">Podjetje ali projekt</label><input id="r_proj"></div>
+        <div><label for="r_txt">Vaše mnenje</label><textarea id="r_txt" required placeholder="Kako je potekalo sodelovanje?"></textarea></div>
+        <label class="chk"><input type="checkbox" id="r_ok" required> Strinjam se z objavo mnenja in imena na spletni strani.</label>
+        <button class="btn" type="submit"><span class="dot"></span>Oddajte mnenje</button>
+        <p class="rev-msg" id="r_msg" aria-live="polite"></p>
+      </form>
     </div>
   </div>
 </section>
@@ -745,6 +802,19 @@ const show=i=>{if(i===cur)return;cur=i;const x=D[i];
 L.addEventListener('pointerover',e=>{const a=e.target.closest('a[data-i]');if(a)show(+a.dataset.i)});
 L.addEventListener('focusin',e=>{const a=e.target.closest('a[data-i]');if(a)show(+a.dataset.i)});
 show(0);
+}
+// ---------- mnenja ----------
+{
+const f=document.getElementById('revf');if(f){let v=0;const st=[...f.querySelectorAll('.stars button')];
+ const paint=n=>st.forEach(b=>b.classList.toggle('on',+b.dataset.v<=n));
+ st.forEach(b=>{b.addEventListener('click',()=>{v=+b.dataset.v;paint(v)});b.addEventListener('mouseenter',()=>paint(+b.dataset.v));b.addEventListener('mouseleave',()=>paint(v))});
+ f.addEventListener('submit',e=>{e.preventDefault();const m=document.getElementById('r_msg');
+  const ime=document.getElementById('r_ime').value.trim(),proj=document.getElementById('r_proj').value.trim(),txt=document.getElementById('r_txt').value.trim();
+  if(!v){m.textContent='Izberite oceno z zvezdicami.';return}if(!ime||!txt){m.textContent='Vpišite ime in mnenje.';return}
+  if(!document.getElementById('r_ok').checked){m.textContent='Potrdite soglasje za objavo.';return}
+  const body=`Ocena: ${'★'.repeat(v)}${'☆'.repeat(5-v)} (${v}/5)\nIme: ${ime}\nPodjetje/projekt: ${proj||'-'}\n\nMnenje:\n${txt}\n\nSoglasje za objavo: DA`;
+  location.href='mailto:info@gdc.si?subject='+encodeURIComponent('Mnenje stranke – '+ime)+'&body='+encodeURIComponent(body);
+  m.textContent='Hvala! Odprl se je vaš e-poštni program – mnenje samo še pošljite.';});}
 }
 // ---------- animacije ----------
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches, FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
