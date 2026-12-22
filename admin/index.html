@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CMS · GDC Gradnje</title>
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#22211f;--g2:#2c2b28;--c:#e9e6df;--c2:#f6f4ef;--line:#d9d5cc;--y:#f2a900;--y2:#d99400;--st:#6c6d6f;--red:#c4161c;--ok:#2f7d46;--ff:'Archivo',system-ui,sans-serif;--mono:'Space Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--ff);background:var(--c);color:var(--g);font-size:15px;line-height:1.5}
+a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
+.hide{display:none!important}
+/* prijava */
+.login{min-height:100vh;display:grid;place-items:center;padding:2rem;background:var(--g);
+  background-image:linear-gradient(rgba(233,230,223,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(233,230,223,.06) 1px,transparent 1px);background-size:64px 64px}
+.login-box{background:var(--c2);width:min(440px,100%);padding:2.4rem 2.2rem;border-top:6px solid var(--y)}
+.login-box img{height:58px;margin-bottom:1.6rem}
+.login-box h1{font-size:1.5rem;text-transform:uppercase;font-weight:900;letter-spacing:-.01em}
+.login-box p{color:var(--st);margin:.6rem 0 1.6rem}
+.ms{display:flex;align-items:center;justify-content:center;gap:.8rem;width:100%;background:#fff;border:1.5px solid #8c8c8c;padding:.85rem 1rem;font-weight:600;text-decoration:none;cursor:pointer}
+.ms:hover{background:#f3f3f3}
+.ms svg{width:20px;height:20px}
+.note{margin-top:1.2rem;padding:.8rem 1rem;font-size:.9rem;background:#fff4d6;border-left:4px solid var(--y)}
+.note.err{background:#fde8e8;border-color:var(--red)}
+/* ogrodje */
+.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+aside.side{background:var(--g);color:#d6d2c9;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.side .logo{padding:1.4rem 1.3rem 1.2rem;border-bottom:1px solid #3a3834}
+.side .logo img{height:40px}
+.side .logo small{display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--y);margin-top:.6rem}
+.side nav{padding:.8rem 0;flex:1;overflow:auto}
+.side nav a{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.72rem 1.3rem;text-decoration:none;font-weight:600;font-size:.92rem;border-left:3px solid transparent}
+.side nav a:hover{background:#2e2d2a}
+.side nav a.on{background:#2e2d2a;border-left-color:var(--y);color:#fff}
+.side nav .bdg{background:var(--y);color:var(--g);font-size:.7rem;font-weight:800;padding:.05rem .45rem;border-radius:10px}
+.side .me{padding:1rem 1.3rem;border-top:1px solid #3a3834;font-size:.82rem}
+.side .me b{display:block;color:#fff;overflow:hidden;text-overflow:ellipsis}
+.side .me a{color:var(--y);font-size:.8rem}
+.side .site{display:block;margin:0 1.3rem 1rem;text-align:center;border:1px solid #4a4843;padding:.5rem;text-decoration:none;font-size:.8rem}
+.side .site:hover{border-color:var(--y);color:var(--y)}
+main{padding:2rem clamp(1rem,3vw,2.6rem) 4rem;min-width:0}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.6rem}
+.top h1{font-size:1.7rem;text-transform:uppercase;font-weight:900;letter-spacing:-.01em}
+.burger{display:none;background:var(--g);color:#fff;border:0;padding:.5rem .8rem;font-weight:700}
+@media(max-width:860px){.app{grid-template-columns:1fr}aside.side{position:fixed;inset:0 auto 0 0;width:260px;z-index:50;transform:translateX(-100%);transition:transform .25s}aside.side.open{transform:none}.burger{display:inline-block}}
+/* gradniki */
+.btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--g);color:#fff;border:2px solid var(--g);padding:.6rem 1rem;font-weight:700;font-size:.85rem;cursor:pointer;text-decoration:none;text-transform:uppercase;letter-spacing:.03em}
+.btn:hover{background:var(--y);border-color:var(--y);color:var(--g)}
+.btn.y{background:var(--y);border-color:var(--y);color:var(--g)}.btn.y:hover{background:var(--g);border-color:var(--g);color:#fff}
+.btn.ghost{background:transparent;color:var(--g)}.btn.ghost:hover{background:var(--g);color:#fff}
+.btn.red{background:transparent;color:var(--red);border-color:var(--red)}.btn.red:hover{background:var(--red);color:#fff}
+.btn.sm{padding:.35rem .6rem;font-size:.75rem}
+.btn[disabled]{opacity:.5;cursor:wait}
+.card{background:var(--c2);border:1px solid var(--line);padding:1.4rem}
+.grid{display:grid;gap:1rem}
+.g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.stat{background:var(--c2);border:1px solid var(--line);border-top:4px solid var(--g);padding:1.1rem 1.2rem;text-decoration:none}
+.stat.hot{border-top-color:var(--y)}
+.stat b{display:block;font-size:2.2rem;font-weight:900;line-height:1}
+.stat span{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--st)}
+h2.h{font-size:1rem;text-transform:uppercase;font-weight:800;margin:2rem 0 .8rem;letter-spacing:.02em}
+.sys{display:grid;gap:.1rem}
+.sys div{display:flex;gap:.8rem;align-items:flex-start;padding:.6rem 0;border-bottom:1px solid var(--line)}
+.sys i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:.75rem;color:#fff;background:var(--ok)}
+.sys i.no{background:var(--red)}
+.sys small{display:block;color:var(--st)}
+table{width:100%;border-collapse:collapse;background:var(--c2);border:1px solid var(--line)}
+th,td{text-align:left;padding:.7rem .8rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--st);background:#efece5}
+tr.click{cursor:pointer}tr.click:hover td{background:#fff8e6}
+tr.new td:first-child{box-shadow:inset 4px 0 0 var(--y)}
+.tbl-wrap{overflow:auto}
+.pill{display:inline-block;font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;padding:.15rem .45rem;border:1px solid currentColor;white-space:nowrap}
+.pill.novo,.pill.caka{color:#a36f00;background:#fff4d6}.pill.objavljeno,.pill.aktiven,.pill.zaključeno{color:var(--ok)}.pill.zavrnjeno,.pill.blokiran{color:var(--red)}.pill.arhiv{color:var(--st)}
+.filters{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1rem}
+.filters input,.filters select{padding:.55rem .7rem;border:1.5px solid var(--line);background:#fff}
+/* obrazci */
+.f{display:grid;gap:1rem}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:700px){.f2{grid-template-columns:1fr}}
+label.l{display:block;font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin-bottom:.35rem}
+.f input:not([type=checkbox]),.f select,.f textarea{width:100%;padding:.65rem .75rem;border:1.5px solid var(--line);background:#fff;border-radius:0}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--y);box-shadow:0 0 0 3px rgba(242,169,0,.2)}
+.f textarea{min-height:110px;resize:vertical}
+.hint{font-size:.8rem;color:var(--st);margin-top:.3rem}
+.chk{display:flex;gap:.55rem;align-items:center;font-weight:600;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--y)}
+.acts{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.sep{border:0;border-top:1px solid var(--line);margin:.4rem 0}
+.detail{display:grid;grid-template-columns:1.4fr 1fr;gap:1.2rem;align-items:start}
+@media(max-width:1000px){.detail{grid-template-columns:1fr}}
+dl.kv div{display:grid;grid-template-columns:130px 1fr;gap:.8rem;padding:.55rem 0;border-bottom:1px solid var(--line)}
+dl.kv dt{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--st);padding-top:.15rem}
+dl.kv dd{white-space:pre-wrap;word-break:break-word}
+.files{list-style:none;display:grid;gap:.4rem}
+.files li{display:flex;justify-content:space-between;gap:.6rem;align-items:center;background:#fff;border:1px solid var(--line);padding:.5rem .7rem}
+.files a{font-weight:600}
+.back{display:inline-block;margin-bottom:1rem;font-weight:700;text-decoration:none}
+.back:hover{color:#a36f00}
+/* reference */
+.refs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem}
+.rc{background:var(--c2);border:1px solid var(--line);display:flex;flex-direction:column}
+.rc .im{aspect-ratio:16/10;background:#d6d2c9 center/cover no-repeat;position:relative}
+.rc .im .pill{position:absolute;top:.5rem;left:.5rem;background:#fff}
+.rc .bd{padding:.8rem .9rem;flex:1}
+.rc .bd b{display:block;text-transform:uppercase;font-size:.95rem}
+.rc .bd small{color:var(--st)}
+.rc .ft{display:flex;gap:.3rem;padding:.6rem .9rem;border-top:1px solid var(--line)}
+.img-pick{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.img-pick .pv{width:200px;aspect-ratio:16/10;background:#d6d2c9 center/cover no-repeat;border:1px solid var(--line)}
+.gal-ed{display:flex;flex-wrap:wrap;gap:.5rem}
+.gal-ed div{width:110px;aspect-ratio:4/3;background:#d6d2c9 center/cover no-repeat;position:relative;border:1px solid var(--line)}
+.gal-ed button{position:absolute;top:2px;right:2px;background:var(--g);color:#fff;border:0;width:22px;height:22px;cursor:pointer}
+.up input{display:none}
+/* obvestilo predogled */
+.nb-pv{background:#c4161c;color:#fff;padding:.7rem 1rem;font-weight:600;display:flex;gap:.8rem;align-items:center}
+.nb-pv i{width:22px;height:22px;border-radius:50%;background:#fff;color:#c4161c;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:.8rem;flex:none}
+.nb-pv a{color:#fff;font-weight:800}
+.switch{display:flex;align-items:center;gap:.8rem;font-weight:800;font-size:1.05rem;cursor:pointer}
+.switch input{appearance:none;width:52px;height:28px;background:#bbb;border-radius:20px;position:relative;cursor:pointer;transition:background .2s}
+.switch input::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .2s}
+.switch input:checked{background:var(--red)}.switch input:checked::after{left:27px}
+.kontakti .row{display:grid;grid-template-columns:1fr 1fr 1fr 1.3fr auto;gap:.5rem;margin-bottom:.5rem}
+@media(max-width:900px){.kontakti .row{grid-template-columns:1fr 1fr}}
+.perm{display:flex;flex-wrap:wrap;gap:.4rem .9rem}
+.perm label{font-weight:500;font-size:.88rem}
+.urow{background:var(--c2);border:1px solid var(--line);padding:1rem 1.1rem;display:grid;gap:.8rem}
+.urow.caka{border-left:5px solid var(--y)}
+.urow .hd{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem;align-items:center}
+.toast{visibility:hidden;position:fixed;right:1rem;bottom:1rem;background:var(--g);color:#fff;padding:.9rem 1.2rem;border-left:5px solid var(--y);z-index:100;max-width:420px;box-shadow:0 8px 30px rgba(0,0,0,.25);transform:translateY(150%);transition:transform .25s}
+.toast.on{transform:none;visibility:visible}.toast.err{border-left-color:var(--red)}
+.empty{padding:2rem;text-align:center;color:var(--st);background:var(--c2);border:1px dashed var(--line)}
+.spin{display:inline-block;width:16px;height:16px;border:2px solid var(--line);border-top-color:var(--g);border-radius:50%;animation:sp .7s linear infinite;vertical-align:middle}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div id="root"><div style="padding:3rem;text-align:center"><span class="spin"></span></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/assets/upload.js?v=20261222" defer></script>
+<script>
+(function(){
+const $=(s,el=document)=>el.querySelector(s),$$=(s,el=document)=>[...el.querySelectorAll(s)];
+const E=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const root=$('#root');
+let ME=null,SEK={};
+const toast=(t,err)=>{const x=$('#toast');x.textContent=t;x.className='toast on'+(err?' err':'');clearTimeout(x._t);x._t=setTimeout(()=>x.className='toast',err?6000:2800)};
+const dt=v=>v?new Date(v).toLocaleString('sl-SI',{day:'numeric',month:'numeric',year:'numeric',hour:'2-digit',minute:'2-digit'}):'';
+const dd=v=>v?String(v).slice(0,10):'';
+const fsize=b=>b>1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round((b||0)/1024))+' KB';
+const fileUrl=p=>'/datoteka/'+p.split('/').map(encodeURIComponent).join('/');
+const img=p=>!p?'':/^(https?:)?\//.test(p)?p:fileUrl(p);
+
+async function api(method,r,params={},body){
+  const qs=new URLSearchParams({r,...params}).toString();
+  const res=await fetch('/api/admin?'+qs,{method,headers:body?{'Content-Type':'application/json'}:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined,credentials:'same-origin'});
+  const j=await res.json().catch(()=>({}));
+  if(res.status===401){boot();throw new Error('Prijavite se.')}
+  if(!res.ok||!j.ok)throw new Error(j.napaka||('Napaka '+res.status));
+  return j.data;
+}
+const busy=async(btn,fn)=>{const h=btn?.innerHTML;if(btn){btn.disabled=true;btn.innerHTML='<span class="spin"></span>'}try{return await fn()}catch(e){toast(e.message,true)}finally{if(btn){btn.disabled=false;btn.innerHTML=h}}};
+const formData=f=>{const o={};$$('[name]',f).forEach(el=>{if(el.type==='checkbox')o[el.name]=el.checked;else o[el.name]=el.value});return o};
+
+// ---------- prijava ----------
+const MS='<svg viewBox="0 0 21 21" aria-hidden="true"><rect x="1" y="1" width="9" height="9" fill="#f25022"/><rect x="11" y="1" width="9" height="9" fill="#7fba00"/><rect x="1" y="11" width="9" height="9" fill="#00a4ef"/><rect x="11" y="11" width="9" height="9" fill="#ffb900"/></svg>';
+function loginView(info){
+  const err=new URLSearchParams(location.search).get('napaka');
+  root.innerHTML=`<div class="login"><div class="login-box"><img src="/img/logo-gdc.png" alt="GDC Gradnje"><h1>Urejanje spletne strani</h1>
+  ${ME&&ME.status==='caka'?`<p>Prijavljeni ste kot <b>${E(ME.email)}</b>.</p><div class="note">Vaš dostop čaka na odobritev administratorja. Ko vam dodeli pravice, se znova prijavite.</div><p style="margin-top:1.2rem"><a href="/auth/logout">Odjava</a></p>`
+  :ME&&ME.status==='blokiran'?`<div class="note err">Vaš dostop je onemogočen.</div><p style="margin-top:1.2rem"><a href="/auth/logout">Odjava</a></p>`
+  :`<p>Prijavite se s službenim Microsoft računom. Novi uporabniki dobijo dostop, ko jih odobri administrator.</p>
+  ${info&&info.microsoft===false?'<div class="note err">Prijava z Microsoftom še ni nastavljena (manjkata MS_CLIENT_ID in MS_CLIENT_SECRET v Vercelu).</div>':`<a class="ms" href="/auth/login">${MS}Prijava z Microsoft računom</a>`}`}
+  ${err?`<div class="note err">${E(err)}</div>`:''}</div></div>`;
+  if(err)history.replaceState(null,'','/admin'+location.hash);
+}
+
+// ---------- ogrodje ----------
+const NAV=[['pregled','Pregled'],['povprasevanja','Povpraševanja'],['prijave','Prijave na delo'],['zaposlitve','Zaposlitve'],['reference','Reference'],['mnenja','Mnenja'],['obvestilo','Obvestilo na strani'],['nastavitve','Podatki podjetja'],['uporabniki','Uporabniki']];
+function shell(){
+  root.innerHTML=`<div class="app"><aside class="side" id="side"><div class="logo"><img src="/img/logo-gdc-belo.png" alt="GDC Gradnje"><small>Urejanje strani</small></div>
+  <nav id="snav">${NAV.filter(([k])=>k==='pregled'||ME.sekcije.includes(k)).map(([k,t])=>`<a href="#${k}" data-k="${k}">${t}<span class="bdg hide" data-b="${k}"></span></a>`).join('')}</nav>
+  <a class="site" href="/" target="_blank">Odpri spletno stran ↗</a>
+  <div class="me"><b>${E(ME.ime||ME.email)}</b>${E(ME.email)} · ${ME.vloga==='admin'?'administrator':'urednik'}<br><a href="/auth/logout">Odjava</a></div></aside>
+  <main><div class="top"><div style="display:flex;gap:.8rem;align-items:center"><button class="burger" id="burger">☰ Meni</button><h1 id="ttl"></h1></div><div class="acts" id="tacts"></div></div><div id="view"></div></main></div>`;
+  $('#burger').onclick=()=>$('#side').classList.toggle('open');
+  addEventListener('hashchange',route);route();
+}
+const setTitle=(t,acts='')=>{$('#ttl').textContent=t;$('#tacts').innerHTML=acts;document.title=t+' · CMS GDC'};
+const V=()=>$('#view');
+function badges(st){const m={povprasevanja:st.povprasevanja_nova,prijave:st.prijave_nove,mnenja:st.mnenja_caka,uporabniki:st.uporabniki_caka};
+  for(const[k,v]of Object.entries(m)){const b=$(`[data-b="${k}"]`);if(b){b.textContent=v||'';b.classList.toggle('hide',!v)}}}
+async function route(){
+  const [k,id]=(location.hash.slice(1)||'pregled').split('/');
+  $$('#snav a').forEach(a=>a.classList.toggle('on',a.dataset.k===k));$('#side').classList.remove('open');
+  V().innerHTML='<div style="padding:2rem"><span class="spin"></span></div>';
+  try{
+    if(k!=='pregled'&&!ME.sekcije.includes(k))throw new Error('Za ta razdelek nimate pravic.');
+    await (VIEWS[k]||VIEWS.pregled)(id);
+  }catch(e){V().innerHTML=`<div class="note err">${E(e.message)}</div>`}
+  scrollTo(0,0);
+}
+
+// ---------- pogledi ----------
+const VIEWS={};
+VIEWS.pregled=async()=>{
+  setTitle('Pregled');
+  const d=await api('GET','pregled');badges(d.stevilke);
+  const st=d.stevilke,sy=d.sistem;
+  const S=(k,lbl,v,href)=>v===null?'':`<a class="stat${v&&['povprasevanja','prijave','mnenja','uporabniki'].includes(k)?' hot':''}" href="#${href||k}"><b>${v}</b><span>${lbl}</span></a>`;
+  const row=(ok,t,h)=>`<div><i class="${ok?'':'no'}">${ok?'✓':'!'}</i><span><b>${t}</b><small>${h}</small></span></div>`;
+  V().innerHTML=`<div class="grid g4">${S('povprasevanja','Nova povpraševanja',st.povprasevanja_nova)}${S('prijave','Nove prijave',st.prijave_nove)}${S('mnenja','Mnenja za pregled',st.mnenja_caka)}${S('zaposlitve','Aktivne zaposlitve',st.zaposlitve_aktivne)}${S('reference','Objavljene reference',st.reference)}${S('uporabniki','Uporabniki čakajo',st.uporabniki_caka)}</div>
+  ${d.zadnja.length?`<h2 class="h">Zadnja povpraševanja</h2><div class="tbl-wrap"><table><tr><th>Datum</th><th>Ime</th><th>Storitev</th><th>Status</th></tr>${d.zadnja.map(r=>`<tr class="click${r.status==='novo'?' new':''}" data-go="#povprasevanja/${r.id}"><td>${dt(r.ustvarjeno)}</td><td><b>${E(r.ime)}</b></td><td>${E(r.storitev||'—')}</td><td><span class="pill ${E(r.status)}">${E(r.status)}</span></td></tr>`).join('')}</table></div>`:''}
+  <h2 class="h">Povezave sistema</h2><div class="card sys">
+  ${row(sy.baza,'Baza (Neon)',sy.baza?'Povezana – vsebine se shranjujejo.':'Manjka DATABASE_URL.')}
+  ${row(sy.datoteke,'Shramba prilog (Vercel Blob)',sy.datoteke?'Povezana – priloge in slike se nalagajo zasebno.':'Manjka BLOB_READ_WRITE_TOKEN – obrazci delujejo brez prilog.')}
+  ${row(sy.eposta,'E-pošta (Resend)',sy.eposta?'Pošiljatelj: '+E(sy.posiljatelj):'Manjka RESEND_API_KEY – oddaje se shranijo, e-pošta se ne pošlje.')}
+  ${row(sy.microsoft,'Prijava z Microsoftom',sy.microsoft?'Deluje.':'Manjkata MS_CLIENT_ID in MS_CLIENT_SECRET.')}
+  ${row(true,'Glavna domena',E(sy.domena))}
+  ${ME.sekcije.includes('nastavitve')&&sy.eposta?`<div style="border:0"><button class="btn sm ghost" id="tmail">Pošlji testno e-pošto meni</button></div>`:''}</div>`;
+  $$('[data-go]').forEach(t=>t.onclick=()=>location.hash=t.dataset.go);
+  const tm=$('#tmail');if(tm)tm.onclick=()=>busy(tm,async()=>{const r=await api('POST','test_posta',{}, {});toast('Poslano na '+r.poslano)});
+};
+
+// povpraševanja + prijave
+const inbox=(table)=>async(id)=>{
+  const isP=table==='povprasevanja';
+  if(id){
+    const r=await api('GET',table,{id});
+    setTitle(isP?'Povpraševanje':'Prijava');
+    const kv=(k,v)=>v?`<div><dt>${k}</dt><dd>${E(v)}</dd></div>`:'';
+    V().innerHTML=`<a class="back" href="#${table}">← Nazaj na seznam</a><div class="detail"><div class="card">
+      <h2 style="font-size:1.4rem;text-transform:uppercase;margin-bottom:.3rem">${E(r.ime)}</h2><p style="color:var(--st)">${dt(r.ustvarjeno)}${isP?'':' · '+E(r.zaposlitev||'')}</p>
+      <dl class="kv" style="margin-top:1rem">${kv('E-pošta',r.email)}${kv('Telefon',r.telefon)}${isP?kv('Podjetje',r.podjetje)+kv('Storitev',r.storitev)+kv('Lokacija',r.lokacija):''}${kv('Sporočilo',r.sporocilo)}</dl>
+      ${r.priloge.length?`<h2 class="h">Priloge (${r.priloge.length})</h2><ul class="files">${r.priloge.map(a=>`<li><a href="${fileUrl(a.pathname)}" target="_blank">${E(a.ime)}</a><span style="display:flex;gap:.6rem;align-items:center"><small>${fsize(a.velikost)}</small><a class="btn sm ghost" href="${fileUrl(a.pathname)}?dl=1">Prenesi</a></span></li>`).join('')}</ul>`:''}
+      ${r.posta&&r.posta.napake&&r.posta.napake.length?`<div class="note err">E-pošta ni bila poslana: ${E(r.posta.napake.join('; '))}</div>`:''}
+      <div class="acts" style="margin-top:1.4rem"><a class="btn y" href="mailto:${E(r.email)}?subject=${encodeURIComponent(isP?'Vaše povpraševanje – GDC Gradnje':'Vaša prijava – GDC Gradnje')}">Odgovori po e-pošti</a>${r.telefon?`<a class="btn ghost" href="tel:${E(r.telefon)}">Pokliči</a>`:''}</div>
+    </div><div class="card f" id="ed"><div><label class="l">Status</label><select name="status">${['novo','v obdelavi','zaključeno','arhiv'].map(s=>`<option${s===r.status?' selected':''}>${s}</option>`).join('')}</select></div>
+      <div><label class="l">Interna opomba</label><textarea name="opomba" placeholder="Vidno samo v CMS">${E(r.opomba||'')}</textarea></div>
+      <div class="acts"><button class="btn" id="sv">Shrani</button><button class="btn red" id="dl">Izbriši</button></div>
+      <p class="hint">Izbris trajno odstrani tudi priloge (GDPR).</p></div></div>`;
+    $('#sv').onclick=e=>busy(e.target,async()=>{await api('PUT',table,{id},formData($('#ed')));toast('Shranjeno');api('GET','pregled').then(d=>badges(d.stevilke))});
+    $('#dl').onclick=e=>{if(confirm('Trajno izbrišem ta vnos in priloge?'))busy(e.target,async()=>{await api('DELETE',table,{id});toast('Izbrisano');location.hash=table})};
+    return;
+  }
+  setTitle(isP?'Povpraševanja':'Prijave na delo');
+  V().innerHTML=`<div class="filters"><select id="fs"><option value="">Vsa (brez arhiva)</option>${['novo','v obdelavi','zaključeno','arhiv'].map(s=>`<option>${s}</option>`).join('')}</select><input id="fq" placeholder="Iskanje po imenu, e-pošti …"></div><div id="lst"></div>`;
+  const load=async()=>{const rows=await api('GET',table,{status:$('#fs').value,iskanje:$('#fq').value});
+    $('#lst').innerHTML=rows.length?`<div class="tbl-wrap"><table><tr><th>Datum</th><th>Ime</th><th>${isP?'Storitev':'Delovno mesto'}</th><th>Kontakt</th><th>Priloge</th><th>Status</th></tr>${rows.map(r=>`<tr class="click${r.status==='novo'?' new':''}" data-id="${r.id}"><td style="white-space:nowrap">${dt(r.ustvarjeno)}</td><td><b>${E(r.ime)}</b>${isP&&r.podjetje?'<br><small>'+E(r.podjetje)+'</small>':''}</td><td>${E((isP?r.storitev:r.zaposlitev)||'—')}${isP&&r.lokacija?'<br><small>'+E(r.lokacija)+'</small>':''}</td><td>${E(r.email)}<br><small>${E(r.telefon||'')}</small></td><td>${r.st_prilog||''}</td><td><span class="pill ${E(r.status)}">${E(r.status)}</span></td></tr>`).join('')}</table></div>`:'<div class="empty">Ni vnosov.</div>';
+    $$('tr[data-id]').forEach(t=>t.onclick=()=>location.hash=table+'/'+t.dataset.id)};
+  $('#fs').onchange=load;let tm;$('#fq').oninput=()=>{clearTimeout(tm);tm=setTimeout(load,300)};await load();
+};
+VIEWS.povprasevanja=inbox('povprasevanja');VIEWS.prijave=inbox('prijave');
+
+// zaposlitve
+const VRSTE=['Redno delovno razmerje – polni delovni čas','Delovno razmerje za določen čas','Krajši delovni čas','Študentsko delo','Pogodbeno sodelovanje'];
+VIEWS.zaposlitve=async(id)=>{
+  if(id){
+    const j=id==='nova'?{aktivno:true,lokacija:'Žalec',vrsta:VRSTE[0]}:await api('GET','zaposlitve',{id});
+    setTitle(id==='nova'?'Nova zaposlitev':'Urejanje zaposlitve',j.slug&&j.aktivno?`<a class="btn ghost sm" href="/kariera/${E(j.slug)}" target="_blank">Poglej na strani ↗</a>`:'');
+    V().innerHTML=`<a class="back" href="#zaposlitve">← Nazaj</a><form class="card f" id="ed" style="max-width:900px" onsubmit="return false">
+    <div><label class="l">Naziv delovnega mesta *</label><input name="naziv" value="${E(j.naziv)}" required placeholder="npr. Gradbeni delovodja (m/ž)"></div>
+    <div class="f2"><div><label class="l">Lokacija</label><input name="lokacija" value="${E(j.lokacija)}"></div><div><label class="l">Vrsta zaposlitve</label><input name="vrsta" list="vrste" value="${E(j.vrsta)}"><datalist id="vrste">${VRSTE.map(v=>`<option>${v}</option>`).join('')}</datalist></div></div>
+    <div><label class="l">Kratek opis (za seznam in Google)</label><input name="kratko" value="${E(j.kratko)}" maxlength="300"></div>
+    <div><label class="l">O delovnem mestu</label><textarea name="opis" rows="6">${E(j.opis)}</textarea><p class="hint">Prazna vrstica = nov odstavek. Vrstice, ki se začnejo z »- «, postanejo alineje.</p></div>
+    <div class="f2"><div><label class="l">Pričakujemo</label><textarea name="zahteve" rows="6" placeholder="- izkušnje …">${E(j.zahteve)}</textarea></div><div><label class="l">Nudimo</label><textarea name="nudimo" rows="6" placeholder="- redno plačilo …">${E(j.nudimo)}</textarea></div></div>
+    <div class="f2"><div><label class="l">Rok za prijavo</label><input type="date" name="rok" value="${dd(j.rok)}"><p class="hint">Po roku se oglas sam skrije s strani.</p></div><div><label class="l">Vrstni red</label><input type="number" name="vrstni_red" value="${j.vrstni_red||0}"></div></div>
+    <label class="chk"><input type="checkbox" name="aktivno" ${j.aktivno?'checked':''}> Objavljeno na strani</label>
+    <div class="acts"><button class="btn y" id="sv">Shrani</button>${id!=='nova'?'<button class="btn red" id="dl">Izbriši</button>':''}</div></form>`;
+    $('#sv').onclick=e=>busy(e.target,async()=>{const r=await api(id==='nova'?'POST':'PUT','zaposlitve',id==='nova'?{}:{id},formData($('#ed')));toast('Shranjeno – na strani v 1 minuti');location.hash='zaposlitve/'+r.id;if(id!=='nova')route()});
+    const d=$('#dl');if(d)d.onclick=e=>{if(confirm('Izbrišem to zaposlitev? Prijave ostanejo shranjene.'))busy(e.target,async()=>{await api('DELETE','zaposlitve',{id});toast('Izbrisano');location.hash='zaposlitve'})};
+    return;
+  }
+  setTitle('Zaposlitve','<a class="btn y" href="#zaposlitve/nova">+ Nova zaposlitev</a>');
+  const rows=await api('GET','zaposlitve');const now=new Date().toISOString().slice(0,10);
+  V().innerHTML=rows.length?`<div class="tbl-wrap"><table><tr><th>Naziv</th><th>Lokacija</th><th>Rok</th><th>Prijave</th><th>Stanje</th></tr>${rows.map(j=>{const exp=j.rok&&dd(j.rok)<now;return `<tr class="click" data-id="${j.id}"><td><b>${E(j.naziv)}</b><br><small>${E(j.vrsta||'')}</small></td><td>${E(j.lokacija||'')}</td><td>${dd(j.rok)||'—'}</td><td>${j.st_prijav}</td><td><span class="pill ${j.aktivno&&!exp?'aktiven':'arhiv'}">${!j.aktivno?'skrito':exp?'rok potekel':'objavljeno'}</span></td></tr>`}).join('')}</table></div>`:'<div class="empty">Ni zaposlitev. Dodajte prvo z gumbom zgoraj.</div>';
+  $$('tr[data-id]').forEach(t=>t.onclick=()=>location.hash='zaposlitve/'+t.dataset.id);
+};
+
+// nalaganje slik
+async function uploadImg(file){
+  if(!window.GDCUpload)throw new Error('Nalaganje se še pripravlja, poskusite znova.');
+  const ext=file.name.split('.').pop().toLowerCase();if(!['jpg','jpeg','png','webp'].includes(ext))throw new Error('Dovoljene so slike JPG, PNG ali WEBP.');
+  if(file.size>15*1048576)throw new Error('Slika je večja od 15 MB.');
+  const name=file.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9._-]+/g,'-').slice(-60);
+  const r=await window.GDCUpload('javno/reference/'+Date.now().toString(36)+'-'+name,file,{access:'private',handleUploadUrl:'/api/form?a=upload'});
+  return r.pathname;
+}
+
+// reference
+const KAT=['Stanovanjski objekt','Poslovni objekt','Industrija','Vidni beton','Jeklene konstrukcije','Infrastruktura','Prenova'];
+VIEWS.reference=async(id)=>{
+  if(id){
+    const r=id==='nova'?{objavljeno:true,izpostavljeno:true,galerija:[]}:await api('GET','reference',{id});
+    let slika=r.slika||'',gal=[...(r.galerija||[])];
+    setTitle(id==='nova'?'Nova referenca':'Urejanje reference',r.slug?`<a class="btn ghost sm" href="/reference/${E(r.slug)}" target="_blank">Poglej na strani ↗</a>`:'');
+    V().innerHTML=`<a class="back" href="#reference">← Nazaj</a><form class="card f" id="ed" style="max-width:960px" onsubmit="return false">
+    <div class="f2"><div><label class="l">Naslov *</label><input name="naslov" value="${E(r.naslov)}" placeholder="npr. Večstanovanjski objekt Tepanje"></div><div><label class="l">Kategorija</label><input name="kategorija" list="kat" value="${E(r.kategorija)}"><datalist id="kat">${KAT.map(k=>`<option>${k}</option>`).join('')}</datalist></div></div>
+    <div class="f2"><div><label class="l">Lokacija</label><input name="lokacija" value="${E(r.lokacija)}"></div><div><label class="l">Leto</label><input name="leto" value="${E(r.leto)}" placeholder="npr. 2024"></div></div>
+    <div><label class="l">Kratek opis (pod naslovom)</label><input name="kratko" value="${E(r.kratko)}" placeholder="npr. novogradnja, 12 stanovanj"></div>
+    <div><label class="l">Opis projekta</label><textarea name="opis" rows="7" placeholder="Kaj smo izvedli, posebnosti, obseg …">${E(r.opis)}</textarea><p class="hint">Prazna vrstica = nov odstavek. Vrstice z »- « postanejo alineje.</p></div>
+    <div><label class="l">Glavna slika</label><div class="img-pick"><div class="pv" id="pv"></div><label class="btn ghost up">Naloži sliko<input type="file" accept=".jpg,.jpeg,.png,.webp" id="fimg"></label><button type="button" class="btn sm red" id="rimg">Odstrani</button></div><p class="hint">Priporočeno ležeče, vsaj 1600 px široko.</p></div>
+    <div><label class="l">Galerija</label><div class="gal-ed" id="gal"></div><label class="btn ghost up" style="margin-top:.6rem">+ Dodaj fotografije<input type="file" accept=".jpg,.jpeg,.png,.webp" multiple id="fgal"></label></div>
+    <div class="acts"><label class="chk"><input type="checkbox" name="objavljeno" ${r.objavljeno?'checked':''}> Objavljeno</label><label class="chk"><input type="checkbox" name="izpostavljeno" ${r.izpostavljeno?'checked':''}> Prikaži na domači strani</label></div>
+    <div class="acts"><button class="btn y" id="sv">Shrani</button>${id!=='nova'?'<button class="btn red" id="dl">Izbriši</button>':''}</div></form>`;
+    const drawImg=()=>{$('#pv').style.backgroundImage=slika?`url("${img(slika)}")`:'none';$('#rimg').classList.toggle('hide',!slika)};
+    const drawGal=()=>{$('#gal').innerHTML=gal.map((g,i)=>`<div style="background-image:url('${img(g)}')"><button type="button" data-i="${i}" aria-label="Odstrani">×</button></div>`).join('');$$('#gal button').forEach(b=>b.onclick=()=>{gal.splice(+b.dataset.i,1);drawGal()})};
+    drawImg();drawGal();
+    $('#fimg').onchange=async e=>{const f=e.target.files[0];if(!f)return;toast('Nalagam …');try{slika=await uploadImg(f);drawImg();toast('Slika naložena – ne pozabite shraniti')}catch(x){toast(x.message,true)}e.target.value=''};
+    $('#rimg').onclick=()=>{slika='';drawImg()};
+    $('#fgal').onchange=async e=>{const fs=[...e.target.files];for(const f of fs){toast('Nalagam '+f.name+' …');try{gal.push(await uploadImg(f));drawGal()}catch(x){toast(x.message,true)}}e.target.value='';toast('Naloženo – ne pozabite shraniti')};
+    $('#sv').onclick=e=>busy(e.target,async()=>{const body={...formData($('#ed')),slika,galerija:gal};const x=await api(id==='nova'?'POST':'PUT','reference',id==='nova'?{}:{id},body);toast('Shranjeno – na strani v 1 minuti');location.hash='reference/'+x.id;if(id!=='nova')route()});
+    const d=$('#dl');if(d)d.onclick=e=>{if(confirm('Izbrišem to referenco?'))busy(e.target,async()=>{await api('DELETE','reference',{id});toast('Izbrisano');location.hash='reference'})};
+    return;
+  }
+  setTitle('Reference','<a class="btn y" href="#reference/nova">+ Nova referenca</a>');
+  let rows=await api('GET','reference');
+  const draw=()=>{V().innerHTML=rows.length?`<p class="hint" style="margin-bottom:1rem">Vrstni red določite s puščicama. Na domači strani je prikazanih prvih 6 izpostavljenih.</p><div class="refs">${rows.map((r,i)=>`<div class="rc"><div class="im" style="background-image:url('${img(r.slika)}')">${!r.objavljeno?'<span class="pill arhiv">skrito</span>':r.izpostavljeno?'<span class="pill aktiven">domača stran</span>':''}</div><div class="bd"><b>${E(r.naslov)}</b><small>${E([r.kategorija,r.lokacija].filter(Boolean).join(' · '))}</small></div><div class="ft"><a class="btn sm" href="#reference/${r.id}">Uredi</a><span style="flex:1"></span><button class="btn sm ghost" data-up="${i}" ${i?'':'disabled'} aria-label="Gor">↑</button><button class="btn sm ghost" data-dn="${i}" ${i<rows.length-1?'':'disabled'} aria-label="Dol">↓</button></div></div>`).join('')}</div>`:'<div class="empty">Ni referenc.</div>';
+    $$('[data-up],[data-dn]').forEach(b=>b.onclick=async()=>{const i=+(b.dataset.up??b.dataset.dn),j=b.dataset.up!==undefined?i-1:i+1;[rows[i],rows[j]]=[rows[j],rows[i]];draw();try{await api('PUT','reference',{a:'vrstni_red'},{ids:rows.map(r=>r.id)})}catch(e){toast(e.message,true)}})};
+  draw();
+};
+
+// mnenja
+VIEWS.mnenja=async()=>{
+  setTitle('Mnenja','<button class="btn y" id="add">+ Dodaj mnenje</button>');
+  const rows=await api('GET','mnenja');
+  const card=(m)=>`<form class="card f" data-id="${m.id||''}" onsubmit="return false" style="${m.status==='caka'?'border-left:5px solid var(--y)':''}">
+    <div class="acts" style="justify-content:space-between"><span><span class="pill ${E(m.status||'objavljeno')}">${E(m.status||'novo')}</span> <small style="color:var(--st)">${dt(m.ustvarjeno)}</small></span><select name="ocena" style="width:auto">${[5,4,3,2,1].map(v=>`<option value="${v}"${v===m.ocena?' selected':''}>${'★'.repeat(v)}${'☆'.repeat(5-v)}</option>`).join('')}</select></div>
+    <div class="f2"><div><label class="l">Ime</label><input name="ime" value="${E(m.ime)}"></div><div><label class="l">Podjetje / projekt</label><input name="podjetje" value="${E(m.podjetje)}"></div></div>
+    <div><label class="l">Mnenje</label><textarea name="besedilo" rows="3">${E(m.besedilo)}</textarea></div>
+    <div class="acts"><button class="btn y" data-st="objavljeno">${m.status==='objavljeno'?'Shrani':'Objavi'}</button>${m.status!=='zavrnjeno'?'<button class="btn ghost" data-st="zavrnjeno">Zavrni</button>':''}${m.id?'<button class="btn red" data-del>Izbriši</button>':''}</div></form>`;
+  V().innerHTML=`<p class="hint" style="margin-bottom:1rem">Mnenja, oddana na strani, čakajo na vaš pregled. Dokler ni objavljeno nobeno, so na strani prikazani vzorčni primeri z oznako »Primer«.</p><div class="grid" id="ml">${rows.map(card).join('')||'<div class="empty">Ni mnenj.</div>'}</div>`;
+  const wire=()=>$$('#ml form').forEach(f=>{const id=f.dataset.id;
+    $$('[data-st]',f).forEach(b=>b.onclick=()=>busy(b,async()=>{await api(id?'PUT':'POST','mnenja',id?{id}:{},{...formData(f),status:b.dataset.st});toast('Shranjeno');route()}));
+    const d=$('[data-del]',f);if(d)d.onclick=()=>{if(confirm('Izbrišem mnenje?'))busy(d,async()=>{await api('DELETE','mnenja',{id});toast('Izbrisano');route()})}});
+  wire();
+  $('#add').onclick=()=>{const w=document.createElement('div');w.innerHTML=card({ocena:5,status:'',ime:'',podjetje:'',besedilo:''});const e=$('#ml .empty');if(e)e.remove();$('#ml').prepend(w.firstElementChild);wire()};
+};
+
+// obvestilo
+VIEWS.obvestilo=async()=>{
+  setTitle('Obvestilo na strani');
+  const o=await api('GET','nastavitve',{k:'obvestilo'});
+  V().innerHTML=`<form class="card f" id="ed" style="max-width:900px" onsubmit="return false">
+  <label class="switch"><input type="checkbox" name="aktivno" ${o.aktivno?'checked':''}> <span id="swl">${o.aktivno?'Obvestilo je PRIKAZANO':'Obvestilo je izklopljeno'}</span></label>
+  <div><label class="l">Besedilo obvestila</label><input name="besedilo" value="${E(o.besedilo)}" maxlength="240" placeholder="npr. Med 24. 12. in 2. 1. bomo zaprti. Nujne zadeve: 070 610 610."></div>
+  <div class="f2"><div><label class="l">Povezava (neobvezno)</label><input name="povezava" value="${E(o.povezava)}" placeholder="/kariera ali https://…"></div><div><label class="l">Besedilo povezave</label><input name="gumb" value="${E(o.gumb)}" placeholder="Več"></div></div>
+  <div><label class="l">Samodejno skrij po datumu (neobvezno)</label><input type="date" name="do" value="${E(o.do)}" style="max-width:240px"></div>
+  <div><label class="l">Predogled</label><div class="nb-pv" id="pv"></div></div>
+  <div class="acts"><button class="btn y" id="sv">Shrani</button><span class="hint">Sprememba je na strani vidna v največ 1 minuti.</span></div></form>`;
+  const pv=()=>{const d=formData($('#ed'));$('#pv').innerHTML=`<i>!</i><span>${E(d.besedilo||'Besedilo obvestila …')}${d.povezava?` <a>${E(d.gumb||'Več')} →</a>`:''}</span>`;$('#pv').style.opacity=d.aktivno?1:.45;$('#swl').textContent=d.aktivno?'Obvestilo je PRIKAZANO':'Obvestilo je izklopljeno'};
+  $('#ed').oninput=pv;$('#ed').onchange=pv;pv();
+  $('#sv').onclick=e=>busy(e.target,async()=>{const d=formData($('#ed'));if(d.aktivno&&!d.besedilo.trim())throw new Error('Vpišite besedilo obvestila.');await api('PUT','nastavitve',{k:'obvestilo'},d);toast(d.aktivno?'Obvestilo je vklopljeno':'Obvestilo je izklopljeno')});
+};
+
+// podatki podjetja
+VIEWS.nastavitve=async()=>{
+  setTitle('Podatki podjetja');
+  const [s,seo]=await Promise.all([api('GET','nastavitve',{k:'splosno'}),api('GET','nastavitve',{k:'seo'})]);
+  const krow=(k={})=>`<div class="row"><input data-k="ime" placeholder="Ime in priimek" value="${E(k.ime)}"><input data-k="vloga" placeholder="Vloga" value="${E(k.vloga)}"><input data-k="telefon" placeholder="Telefon" value="${E(k.telefon)}"><input data-k="email" placeholder="E-pošta" value="${E(k.email)}"><button type="button" class="btn sm red" aria-label="Odstrani">×</button></div>`;
+  const inp=(n,l,ph='')=>`<div><label class="l">${l}</label><input name="${n}" value="${E(s[n])}" placeholder="${E(ph)}"></div>`;
+  V().innerHTML=`<form class="card f" id="ed" style="max-width:1000px" onsubmit="return false">
+  <h2 class="h" style="margin-top:0">Podjetje</h2>
+  <div class="f2">${inp('podjetje','Naziv podjetja')}${inp('ustanovljeno','Leto ustanovitve')}</div>
+  <div class="f2">${inp('naslov','Naslov')}${inp('posta','Poštna številka in kraj','3310 Žalec')}</div>
+  <div class="f2">${inp('telefon','Glavni telefon')}${inp('email','Glavni e-naslov')}</div>
+  <div class="f2">${inp('maticna','Matična številka')}${inp('ddv','ID za DDV')}</div>
+  <div class="f2">${inp('delovni_cas','Delovni čas')}${inp('vikend','Sobota in nedelja')}</div>
+  ${inp('obmocje','Območje dela')}
+  <h2 class="h">Kontaktne osebe</h2><div class="kontakti" id="kt">${(s.kontakti||[]).map(krow).join('')}</div><button type="button" class="btn sm ghost" id="addk">+ Dodaj osebo</button>
+  <h2 class="h">Obrazci</h2>
+  <div><label class="l">Kam pošiljamo povpraševanja, prijave in mnenja</label><input name="email_obrazci" value="${E(s.email_obrazci)}"><p class="hint">Več naslovov ločite z vejico. Stranka vedno dobi potrditev na svoj e-naslov.</p></div>
+  <h2 class="h">Družbena omrežja</h2>
+  <div class="f2">${inp('facebook','Facebook','https://www.facebook.com/…')}${inp('instagram','Instagram','https://www.instagram.com/…')}</div>${inp('linkedin','LinkedIn','https://www.linkedin.com/company/…')}
+  <div class="acts"><button class="btn y" id="sv">Shrani podatke</button></div></form>
+  <form class="card f" id="seo" style="max-width:1000px;margin-top:1.2rem" onsubmit="return false"><h2 class="h" style="margin-top:0">Google (domača stran)</h2>
+  <div><label class="l">Naslov v Googlu</label><input name="naslov" value="${E(seo.naslov)}" maxlength="70"><p class="hint" id="c1"></p></div>
+  <div><label class="l">Opis v Googlu</label><textarea name="opis" rows="3" maxlength="200">${E(seo.opis)}</textarea><p class="hint" id="c2"></p></div>
+  <div class="acts"><button class="btn y" id="sv2">Shrani</button></div></form>`;
+  const wk=()=>$$('#kt .row button').forEach(b=>b.onclick=()=>b.parentElement.remove());wk();
+  $('#addk').onclick=()=>{$('#kt').insertAdjacentHTML('beforeend',krow());wk()};
+  $('#sv').onclick=e=>busy(e.target,async()=>{const d=formData($('#ed'));delete d.undefined;d.kontakti=$$('#kt .row').map(r=>Object.fromEntries($$('input',r).map(i=>[i.dataset.k,i.value])));$$('#kt [name]').forEach(()=>{});await api('PUT','nastavitve',{k:'splosno'},d);toast('Shranjeno – na strani v 1 minuti')});
+  const cnt=()=>{$('#c1').textContent=$('#seo [name=naslov]').value.length+' / 60 znakov priporočeno';$('#c2').textContent=$('#seo [name=opis]').value.length+' / 155 znakov priporočeno'};$('#seo').oninput=cnt;cnt();
+  $('#sv2').onclick=e=>busy(e.target,async()=>{await api('PUT','nastavitve',{k:'seo'},formData($('#seo')));toast('Shranjeno')});
+};
+
+// uporabniki
+VIEWS.uporabniki=async(sub)=>{
+  if(sub==='dnevnik'){setTitle('Dnevnik sprememb','<a class="btn ghost" href="#uporabniki">← Uporabniki</a>');const rows=await api('GET','dnevnik');
+    V().innerHTML=`<div class="tbl-wrap"><table><tr><th>Čas</th><th>Kdo</th><th>Kaj</th><th>Podrobnosti</th></tr>${rows.map(r=>`<tr><td style="white-space:nowrap">${dt(r.ustvarjeno)}</td><td>${E(r.kdo)}</td><td>${E(r.akcija)}</td><td>${E(r.podrobnosti)}</td></tr>`).join('')}</table></div>`;return}
+  setTitle('Uporabniki','<a class="btn ghost" href="#uporabniki/dnevnik">Dnevnik sprememb</a>');
+  const rows=await api('GET','uporabniki');
+  const perms=(u)=>Object.entries(SEK).filter(([k])=>k!=='uporabniki').map(([k,t])=>`<label class="chk"><input type="checkbox" data-p="${k}" ${(u.pravice||[]).includes(k)?'checked':''}> ${t}</label>`).join('');
+  V().innerHTML=`<form class="card f" id="add" style="margin-bottom:1.4rem" onsubmit="return false"><b>Dodaj uporabnika vnaprej</b><p class="hint" style="margin:0">Ko se ta oseba prvič prijavi z Microsoft računom s tem e-naslovom, takoj dobi dodeljene pravice. Lahko pa se prijavi sama – takrat se pojavi spodaj kot »čaka«.</p>
+    <div class="f2"><div><label class="l">E-naslov</label><input name="email" type="email" placeholder="ime.priimek@gdc.si"></div><div><label class="l">Vloga</label><select name="vloga"><option value="urednik">Urednik (izbrani razdelki)</option><option value="admin">Administrator (vse)</option></select></div></div>
+    <div class="perm" id="ap">${perms({pravice:['zaposlitve','reference','mnenja','obvestilo']})}</div><div><button class="btn y" id="addb">Dodaj</button></div></form>
+    <div class="grid">${rows.map(u=>`<div class="urow ${u.status}" data-id="${u.id}"><div class="hd"><span><b>${E(u.ime||u.email)}</b> <small style="color:var(--st)">${E(u.email)}</small></span><span><span class="pill ${E(u.status)}">${u.status==='caka'?'čaka na odobritev':u.status}</span>${u.povezan?'':' <span class="pill arhiv">še ni prijave</span>'}</span></div>
+      <div class="acts"><select data-f="vloga" style="width:auto;padding:.45rem"><option value="urednik"${u.vloga==='urednik'?' selected':''}>Urednik</option><option value="admin"${u.vloga==='admin'?' selected':''}>Administrator</option></select>
+      <select data-f="status" style="width:auto;padding:.45rem">${['aktiven','caka','blokiran'].map(s=>`<option value="${s}"${s===u.status?' selected':''}>${{aktiven:'Aktiven',caka:'Čaka',blokiran:'Blokiran'}[s]}</option>`).join('')}</select>
+      <small style="color:var(--st)">Zadnja prijava: ${dt(u.zadnja_prijava)||'—'}</small></div>
+      <div class="perm" ${u.vloga==='admin'?'style="opacity:.45"':''}>${perms(u)}</div>
+      <div class="acts">${u.status==='caka'?'<button class="btn y sm" data-ok>Odobri z izbranimi pravicami</button>':'<button class="btn sm" data-sv>Shrani</button>'}${u.id!==ME.id?'<button class="btn sm red" data-del>Odstrani</button>':''}</div></div>`).join('')}</div>`;
+  $('#addb').onclick=e=>busy(e.target,async()=>{const d=formData($('#add'));d.pravice=$$('#ap [data-p]').filter(c=>c.checked).map(c=>c.dataset.p);await api('POST','uporabniki',{},d);toast('Dodano');route()});
+  $$('.urow').forEach(r=>{const id=r.dataset.id;const body=(st)=>({vloga:$('[data-f=vloga]',r).value,status:st||$('[data-f=status]',r).value,pravice:$$('[data-p]',r).filter(c=>c.checked).map(c=>c.dataset.p)});
+    const s=$('[data-sv]',r);if(s)s.onclick=()=>busy(s,async()=>{await api('PUT','uporabniki',{id},body());toast('Shranjeno');route()});
+    const o=$('[data-ok]',r);if(o)o.onclick=()=>busy(o,async()=>{await api('PUT','uporabniki',{id},body('aktiven'));toast('Odobreno');route()});
+    const d=$('[data-del]',r);if(d)d.onclick=()=>{if(confirm('Odstranim uporabnika?'))busy(d,async()=>{await api('DELETE','uporabniki',{id});toast('Odstranjeno');route()})}});
+};
+
+// ---------- zagon ----------
+async function boot(){
+  let info=null;
+  try{info=await (await fetch('/api/auth?a=me',{credentials:'same-origin'})).json();}catch{}
+  ME=info&&info.uporabnik;SEK=(info&&info.sekcije)||{};
+  if(!ME||ME.status!=='aktiven')return loginView(info);
+  shell();
+}
+boot();
+})();
+</script>
+</body>
+</html>
